@@ -49,12 +49,18 @@ html[data-theme="light"] .logo-img.for-dark{display:none}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
 /* ===== Scroll story ===== */
-#scrollStory{height:560vh;position:relative;background:radial-gradient(760px 520px at 50% 46%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 68%),var(--bg)}
-.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px 18px 30px;overflow:hidden;text-align:center}
+#scrollStory{position:relative;background:#000}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 34%,rgba(0,0,0,.12) 58%,rgba(0,0,0,.88));pointer-events:none}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero-headline{color:#fff;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;line-height:1.2;text-shadow:0 4px 30px rgba(0,0,0,.7);margin-top:14px}
+.hero-headline em{font-style:normal;color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,.88);font-size:clamp(1rem,3.6vw,1.2rem);font-weight:600;margin-top:10px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.stage{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px 18px 30px;overflow:hidden;text-align:center}
 .hero-logo{width:min(330px,72vw);height:auto;margin-bottom:6px}
-html[data-theme="light"] .hero-logo.for-dark{display:none}
+
 .hero-logo.for-light{display:none}
-html[data-theme="light"] .hero-logo.for-light{display:block}
+
 .tagline{display:inline-block;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:999px;padding:5px 18px;font-weight:800;font-size:.92rem;margin-bottom:2px}
 .scene{position:relative;width:min(580px,96vw);aspect-ratio:1/.82}
 .scene svg{width:100%;height:100%;overflow:visible}
@@ -64,9 +70,9 @@ html[data-theme="light"] .hero-logo.for-light{display:block}
 .caption small{display:block;font-size:clamp(.95rem,3.4vw,1.1rem);color:var(--muted);font-weight:600;margin-top:6px}
 .progress{width:min(220px,52vw);height:2px;background:var(--line);border-radius:2px;margin-top:20px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:2px}
-.scroll-hint{color:var(--muted);font-size:.88rem;margin-top:16px;transition:opacity .3s;animation:bob 2s ease-in-out infinite}
+.scroll-hint{color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.8);font-size:.88rem;margin-top:16px;transition:opacity .3s;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-#storyCta{opacity:0;pointer-events:none;transform:translateY(14px);transition:.4s;font-size:1.12rem;padding:16px 44px;margin-top:20px}
+#storyCta{transition:.4s;font-size:1.15rem;padding:17px 52px;margin-top:26px;box-shadow:0 14px 40px rgba(216,31,38,.45)}
 #storyCta.show{opacity:1;pointer-events:auto;transform:none}
 .steam{opacity:0}
 .chicken-piece,.mushroom-piece{opacity:0}
@@ -210,104 +216,19 @@ body.admin-mode #siteView,body.admin-mode .floating-order{display:none}
   <!-- تجربة السكرول -->
   <div id="scrollStory">
     <div class="stage">
-      <h1 class="sr-only">طسطوسة — تشيز لافرز أونلي! طاسة جبنة وسندوتش فرايد</h1>
-      <img class="hero-logo for-dark" src="assets/logo.png" alt="طسطوسة">
-      <img class="hero-logo for-light" src="assets/logo-dark.png" alt="طسطوسة">
-      <span class="tagline">تشيز لافرز أونلي!</span>
-
-      <div class="scene" aria-hidden="true">
-        <svg viewBox="0 0 560 460" role="img" aria-label="طاسة جبنة بالفراخ والمشروم وسندوتش فرايد">
-          <defs>
-            <radialGradient id="panGrad" cx="50%" cy="38%" r="75%">
-              <stop offset="0%" stop-color="#4a4a52"/><stop offset="70%" stop-color="#26262c"/><stop offset="100%" stop-color="#141418"/>
-            </radialGradient>
-            <radialGradient id="cheeseGrad" cx="50%" cy="35%" r="80%">
-              <stop offset="0%" stop-color="#ffd75e"/><stop offset="60%" stop-color="#ffb52e"/><stop offset="100%" stop-color="#f28c00"/>
-            </radialGradient>
-            <linearGradient id="bunGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f7c873"/><stop offset="100%" stop-color="#d98a2b"/>
-            </linearGradient>
-            <linearGradient id="friedGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#e8a33d"/><stop offset="100%" stop-color="#b96a12"/>
-            </linearGradient>
-          </defs>
-
-          <!-- الطاسة -->
-          <g id="panScene">
-            <ellipse cx="280" cy="412" rx="185" ry="26" fill="rgba(0,0,0,.35)"/>
-            <rect x="38" y="272" width="72" height="26" rx="13" fill="#1b1b20"/>
-            <rect x="450" y="272" width="72" height="26" rx="13" fill="#1b1b20"/>
-            <path d="M92 268 L468 268 L438 392 Q280 428 122 392 Z" fill="url(#panGrad)"/>
-            <ellipse cx="280" cy="268" rx="188" ry="52" fill="#33333b"/>
-            <ellipse cx="280" cy="264" rx="168" ry="43" fill="#1e1e24"/>
-            <ellipse id="sauceBase" cx="280" cy="264" rx="160" ry="40" fill="#8a4b16" opacity="0"/>
-
-            <g id="chickenGroup"></g>
-            <g id="mushroomGroup"></g>
-
-            <g id="cheeseCover" opacity="0">
-              <path d="M118 262 Q150 214 228 226 Q280 204 338 224 Q420 212 444 258 Q452 292 408 300 Q392 330 366 304 Q330 326 300 302 Q262 330 232 302 Q196 326 172 298 Q116 298 118 262 Z" fill="url(#cheeseGrad)"/>
-              <ellipse cx="218" cy="248" rx="52" ry="15" fill="#ffe08a" opacity=".75"/>
-              <circle cx="330" cy="258" r="9" fill="#ffcf4d"/><circle cx="268" cy="274" r="7" fill="#ffcf4d"/>
-              <circle cx="382" cy="246" r="6" fill="#ffe08a"/><circle cx="180" cy="272" r="6" fill="#ffcf4d"/>
-            </g>
-
-            <g id="cheesePull" opacity="0">
-              <path class="strand" d="M222 238 Q216 170 232 118" stroke="#ffb52e" stroke-width="13" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M282 230 Q282 160 282 104" stroke="#ffc63e" stroke-width="17" fill="none" stroke-linecap="round"/>
-              <path class="strand" d="M342 238 Q350 172 334 118" stroke="#ffb52e" stroke-width="12" fill="none" stroke-linecap="round"/>
-              <path d="M196 122 Q214 78 282 84 Q352 78 368 120 Q376 154 330 158 Q316 184 292 160 Q262 186 240 158 Q192 156 196 122 Z" fill="url(#cheeseGrad)"/>
-              <ellipse cx="258" cy="112" rx="44" ry="13" fill="#ffe08a" opacity=".8"/>
-            </g>
-
-            <g id="steamGroup" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55">
-              <path class="steam" d="M205 205 Q192 172 206 142 Q220 114 208 86"/>
-              <path class="steam" d="M282 198 Q268 164 283 134 Q298 106 286 76"/>
-              <path class="steam" d="M358 205 Q345 172 359 142 Q373 114 361 86"/>
-            </g>
-          </g>
-
-          <!-- السندوتش الفرايد -->
-          <g id="sandwichScene" opacity="0">
-            <ellipse cx="280" cy="408" rx="180" ry="24" fill="rgba(0,0,0,.35)"/>
-            <g class="sw-layer" data-explode="118">
-              <path d="M118 356 Q280 322 442 356 L430 392 Q280 416 130 392 Z" fill="url(#bunGrad)"/>
-            </g>
-            <g class="sw-layer" data-explode="62">
-              <path d="M112 340 Q150 316 190 340 Q230 364 270 340 Q310 316 350 340 Q400 366 448 338 L448 356 Q400 382 350 358 Q310 334 270 358 Q230 382 190 358 Q148 334 112 358 Z" fill="#7fb069"/>
-              <ellipse cx="196" cy="338" rx="42" ry="13" fill="#e2482e"/>
-              <ellipse cx="366" cy="338" rx="42" ry="13" fill="#e2482e"/>
-            </g>
-            <g class="sw-layer" data-explode="6">
-              <path d="M104 316 Q96 282 140 276 Q152 252 192 262 Q214 238 254 254 Q286 234 322 252 Q360 236 388 260 Q434 252 446 284 Q470 306 440 324 Q280 350 124 330 Q100 330 104 316 Z" fill="url(#friedGrad)"/>
-              <circle cx="180" cy="292" r="9" fill="#c97a1a"/><circle cx="262" cy="282" r="11" fill="#c97a1a"/>
-              <circle cx="348" cy="294" r="9" fill="#c97a1a"/><circle cx="224" cy="310" r="7" fill="#a85d0d"/>
-              <circle cx="312" cy="312" r="7" fill="#a85d0d"/>
-            </g>
-            <g class="sw-layer" data-explode="-52">
-              <path d="M118 262 Q280 232 442 262 L442 282 Q416 282 410 312 Q402 340 384 306 Q376 286 350 288 Q336 326 316 292 Q300 268 272 276 Q254 314 236 280 Q218 254 192 266 Q176 300 160 270 Q140 246 118 262 Z" fill="url(#cheeseGrad)"/>
-            </g>
-            <g class="sw-layer" data-explode="-118">
-              <path d="M112 258 Q122 150 280 142 Q438 150 448 258 Q280 288 112 258 Z" fill="url(#bunGrad)"/>
-              <ellipse cx="280" cy="178" rx="118" ry="26" fill="#ffd98f" opacity=".65"/>
-              <g fill="#fff3d6">
-                <ellipse cx="205" cy="196" rx="13" ry="6" transform="rotate(-18 205 196)"/>
-                <ellipse cx="282" cy="178" rx="13" ry="6" transform="rotate(10 282 178)"/>
-                <ellipse cx="356" cy="198" rx="13" ry="6" transform="rotate(22 356 198)"/>
-                <ellipse cx="244" cy="222" rx="12" ry="6" transform="rotate(14 244 222)"/>
-                <ellipse cx="326" cy="224" rx="12" ry="6" transform="rotate(-14 326 224)"/>
-              </g>
-            </g>
-          </g>
-        </svg>
-        <img class="photo" id="panPhoto" src="assets/pan.webp" alt="">
-        <img class="photo" id="sandwichPhoto" src="assets/sandwich.webp" alt="">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/fire-poster.jpg" aria-label="طاسة جبنة بالفراخ والمشروم على النار وسندوتش فرايد">
+        <source src="assets/fire-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <h1 class="sr-only">طسطوسة — تشيز لافرز أونلي! طاسة جبنة وسندوتش فرايد</h1>
+        <img class="hero-logo for-dark" src="assets/logo.png" alt="طسطوسة">
+        <span class="tagline">تشيز لافرز أونلي!</span>
+        <div class="hero-headline">الجبنة بتسيح <em>على النار</em></div>
+        <p class="hero-sub">طاسات فراخ ومشروم وسندوتشات فرايد، بتتعمل قدامك من 2 ظهرًا لـ 4 فجرًا</p>
+        <button class="btn red" id="storyCta" data-open-order>اطلب دلوقتي</button>
+        <div class="scroll-hint">شوف المنيو ↓</div>
       </div>
-
-      <div class="caption" id="storyCaption">طاسة واحدة.<small>انزل وشوفها بتتعمل قدامك</small></div>
-      <div class="progress" aria-hidden="true"><i id="storyProgress"></i></div>
-      <button class="btn red" id="storyCta" data-open-order>اطلب دلوقتي</button>
-      <div class="scroll-hint" id="scrollHint">انزل لتحت ↓</div>
     </div>
   </div>
 
@@ -503,95 +424,7 @@ function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : "id-"+Date.now
 })();
 
 /* ===== تجربة السكرول ===== */
-(function story(){
-  const chickenSpots = [[196,252],[252,240],[312,246],[362,258],[226,274],[292,270],[340,282],[262,288]];
-  const mushroomSpots = [[214,246],[282,236],[348,248],[246,280],[322,284],[384,270]];
-  $("#chickenGroup").innerHTML = chickenSpots.map(([x,y],i) =>
-    `<g class="chicken-piece" data-i="${i}"><path d="M${x-30} ${y} Q${x-32} ${y-22} ${x-4} ${y-20} Q${x+30} ${y-24} ${x+30} ${y+2} Q${x+28} ${y+20} ${x} ${y+18} Q${x-28} ${y+20} ${x-30} ${y} Z" fill="#e9b96f"/><path d="M${x-18} ${y-12} L${x-8} ${y+12} M${x+2} ${y-14} L${x+12} ${y+10}" stroke="#a8641c" stroke-width="5" stroke-linecap="round"/></g>`).join("");
-  $("#mushroomGroup").innerHTML = mushroomSpots.map(([x,y],i) =>
-    `<g class="mushroom-piece" data-i="${i}"><rect x="${x-7}" y="${y}" width="14" height="20" rx="6" fill="#f3e2c7"/><path d="M${x-26} ${y+4} Q${x} ${y-28} ${x+26} ${y+4} Q${x} ${y+12} ${x-26} ${y+4} Z" fill="#9c6b43"/><circle cx="${x-9}" cy="${y-8}" r="4" fill="#c99a68"/><circle cx="${x+10}" cy="${y-6}" r="3" fill="#c99a68"/></g>`).join("");
-
-  const captions = [
-    ["طاسة واحدة.","انزل وشوفها بتتعمل قدامك"],
-    ["فراخ متبلة.","تنزل الأول وتاخد لونها"],
-    ["مشروم فوقها.","الطعم بيتبني طبقة طبقة"],
-    ["جبنة سايحة.","تغطي كل حاجة"],
-    ["الشدة دي.","هي اللحظة اللي جاي عشانها"],
-    ["وسندوتش فرايد.","طبقاته تتفكك وتتجمع في جبنة"],
-    ["جاهز تدوق؟","تشيز لافرز أونلي!"]
-  ];
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  const seg = (p,a,b) => clamp01((p-a)/(b-a));
-  const ease = t => 1 - Math.pow(1-t, 3);
-  let panPhotoOk=false, sandwichPhotoOk=false;
-  [["#panPhoto",v=>panPhotoOk=v],["#sandwichPhoto",v=>sandwichPhotoOk=v]].forEach(([sel,set])=>{
-    const img=$(sel), probe=new Image();
-    probe.onload=()=>{ set(true); img.style.display="block"; update(); };
-    probe.onerror=()=>{ img.remove(); };
-    probe.src=img.getAttribute("src");
-  });
-
-  function update(){
-    const box = $("#scrollStory"), rect = box.getBoundingClientRect();
-    const total = box.offsetHeight - innerHeight;
-    const p = clamp01(-rect.top / Math.max(total,1));
-
-    const panIn = ease(seg(p,0,.10));
-    $("#panScene").style.opacity = panIn * (1 - seg(p,.66,.74));
-    $("#panScene").style.transform = `translateY(${(1-panIn)*70}px) scale(${.86+.14*panIn})`;
-    $("#panScene").style.transformOrigin = "280px 300px";
-    $("#sauceBase").style.opacity = seg(p,.08,.16);
-
-    $$(".chicken-piece").forEach((el,i)=>{
-      const t = ease(seg(p,.12+i*.014,.24+i*.014));
-      el.style.opacity = t;
-      el.style.transform = `translateY(${(1-t)*-230}px) rotate(${(1-t)*(i%2? -24:24)}deg)`;
-    });
-    $$(".mushroom-piece").forEach((el,i)=>{
-      const t = ease(seg(p,.28+i*.016,.40+i*.016));
-      el.style.opacity = t;
-      el.style.transform = `translateY(${(1-t)*-240}px) rotate(${(1-t)*(i%2? 30:-30)}deg)`;
-    });
-    const melt = ease(seg(p,.42,.54));
-    $("#cheeseCover").style.opacity = melt;
-    $("#cheeseCover").style.transform = `scale(${.55+.45*melt})`;
-    $("#cheeseCover").style.transformOrigin = "280px 262px";
-    const pull = ease(seg(p,.54,.66));
-    $("#cheesePull").style.opacity = pull;
-    $("#cheesePull").style.transform = `translateY(${(1-pull)*46}px) scaleY(${.35+.65*pull})`;
-    $("#cheesePull").style.transformOrigin = "280px 250px";
-    $$(".steam").forEach((el,i)=>{ el.style.opacity = seg(p,.44,.56) * (0.55+0.3*Math.sin(Date.now()/600+i)); });
-
-    const swIn = seg(p,.68,.76);
-    const explode = ease(seg(p,.76,.86)) * (1 - ease(seg(p,.88,.96)));
-    $("#sandwichScene").style.opacity = swIn;
-    $("#sandwichScene").style.transform = `scale(${.88+.12*ease(swIn)})`;
-    $("#sandwichScene").style.transformOrigin = "280px 300px";
-    $$(".sw-layer").forEach(el=>{
-      el.style.transform = `translateY(${Number(el.dataset.explode)*explode}px)`;
-    });
-
-    if(panPhotoOk) $("#panPhoto").style.opacity = seg(p,.56,.64) * (1-seg(p,.66,.74));
-    if(sandwichPhotoOk) $("#sandwichPhoto").style.opacity = seg(p,.90,.97);
-
-    const stageIdx = Math.min(6, Math.floor(p*7));
-    const cap = $("#storyCaption");
-    if(cap.dataset.idx != stageIdx){
-      cap.dataset.idx = stageIdx;
-      cap.classList.add("swap");
-      setTimeout(()=>{
-        cap.innerHTML = esc(captions[stageIdx][0]) + "<small>" + esc(captions[stageIdx][1]) + "</small>";
-        cap.classList.remove("swap");
-      }, 160);
-    }
-    $("#storyProgress").style.width = (p*100).toFixed(1) + "%";
-    $("#storyCta").classList.toggle("show", p>.93);
-    $("#scrollHint").style.opacity = p>.05 ? 0 : 1;
-  }
-  addEventListener("scroll", () => requestAnimationFrame(update), {passive:true});
-  addEventListener("resize", update);
-  update();
-})();
+/* الهيرو فيديو نار شغال لوحده، مفيش أنيميشن سكرول */
 
 /* ===== طبقة البيانات: Supabase أو وضع تجريبي محلي ===== */
 const LS = { menu:"tastousa_menu_v2", orders:"tastousa_orders", settings:"tastousa_settings_v3" };
