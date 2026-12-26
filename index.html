@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>طسطوسة | تشيز لافرز أونلي!</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="description" content="طسطوسة — تشيز لافرز أونلي! طاسة جبنة وسندوتش فرايد، جبنة بتتشد. اطلب دلوقتي.">
+<style>
+:root{
+  --bg:#0c0c0c; --bg2:#101010; --card:#131313; --card2:#1a1a1a;
+  --text:#f7f3ec; --muted:#a39a8d; --line:rgba(255,255,255,.09);
+  --cheese:#e9b44c; --cheese2:#d63a2f; --red:#d63a2f; --gold:#d9a441; --green:#7fb069;
+  --shadow:0 30px 80px rgba(0,0,0,.5); --radius:20px;
+}
+html[data-theme="light"]{
+  --bg:#faf7f1; --bg2:#f4eee3; --card:#ffffff; --card2:#f6f0e5;
+  --text:#171410; --muted:#7c7466; --line:rgba(23,20,16,.11);
+  --cheese:#b57f1e; --cheese2:#c93327; --shadow:0 30px 70px rgba(90,60,10,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Header ===== */
+header{position:fixed;inset-inline:0;top:0;z-index:60;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.logo-img{display:block;height:44px;width:auto}
+.logo-img.for-light{display:none}
+html[data-theme="light"] .logo-img.for-light{display:block}
+html[data-theme="light"] .logo-img.for-dark{display:none}
+.header-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1rem;display:grid;place-items:center;transition:border-color .25s,transform .25s}
+.icon-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn{background:var(--text);color:var(--bg);font-weight:800;border-radius:999px;padding:13px 28px;transition:transform .25s,background .25s,color .25s,border-color .25s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn.small{padding:9px 20px;font-size:.92rem}
+.btn.danger{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ===== Scroll story ===== */
+#scrollStory{height:560vh;position:relative;background:radial-gradient(760px 520px at 50% 46%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 68%),var(--bg)}
+.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:88px 18px 30px;overflow:hidden;text-align:center}
+.hero-logo{width:min(330px,72vw);height:auto;margin-bottom:6px}
+html[data-theme="light"] .hero-logo.for-dark{display:none}
+.hero-logo.for-light{display:none}
+html[data-theme="light"] .hero-logo.for-light{display:block}
+.tagline{display:inline-block;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:999px;padding:5px 18px;font-weight:800;font-size:.92rem;margin-bottom:2px}
+.scene{position:relative;width:min(580px,96vw);aspect-ratio:1/.82}
+.scene svg{width:100%;height:100%;overflow:visible}
+.scene .photo{position:absolute;inset:4% 6%;width:88%;height:88%;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(0 34px 44px rgba(0,0,0,.45))}
+.caption{min-height:2.15em;font-size:clamp(1.7rem,6.4vw,3.1rem);font-weight:900;line-height:1.18;transition:opacity .3s,transform .3s}
+.caption.swap{opacity:0;transform:translateY(10px)}
+.caption small{display:block;font-size:clamp(.95rem,3.4vw,1.1rem);color:var(--muted);font-weight:600;margin-top:6px}
+.progress{width:min(220px,52vw);height:2px;background:var(--line);border-radius:2px;margin-top:20px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:2px}
+.scroll-hint{color:var(--muted);font-size:.88rem;margin-top:16px;transition:opacity .3s;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+#storyCta{opacity:0;pointer-events:none;transform:translateY(14px);transition:.4s;font-size:1.12rem;padding:16px 44px;margin-top:20px}
+#storyCta.show{opacity:1;pointer-events:auto;transform:none}
+.steam{opacity:0}
+.chicken-piece,.mushroom-piece{opacity:0}
+
+/* ===== Sections ===== */
+section.block{padding:110px 0}
+section.block.alt{background:var(--bg2)}
+h2.title{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:900;text-align:center;line-height:1.15}
+p.lead{color:var(--muted);text-align:center;max-width:560px;margin:14px auto 48px;line-height:1.9;font-size:1.05rem}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 34px}
+.menu-card{border-top:1px solid var(--line);padding:28px 4px 30px;transition:border-color .3s}
+.menu-card:hover{border-top-color:var(--gold)}
+.menu-card h3{font-size:1.3rem;font-weight:900;margin-bottom:8px}
+.menu-card p{color:var(--muted);line-height:1.8;font-size:.96rem;min-height:3.4em}
+.price{font-weight:900;color:var(--gold);font-size:1.08rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px;text-align:center;max-width:880px;margin-inline:auto}
+.step b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);font-size:1.15rem}
+.step h3{font-weight:900;font-size:1.2rem}
+.step p{color:var(--muted);margin-top:8px;line-height:1.8}
+.contact-box{max-width:680px;margin-inline:auto;text-align:center;line-height:2.1;font-size:1.05rem}
+.contact-box a{font-weight:800;text-decoration:none}
+.contact-box .phones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.contact-box .phones a{border:1px solid var(--line);border-radius:999px;padding:7px 22px;transition:border-color .25s,color .25s}
+.contact-box .phones a:hover{border-color:var(--gold);color:var(--gold)}
+footer{padding:70px 0 130px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+footer .logo-img{height:64px;margin:0 auto 14px}
+footer a{font-size:.86rem}
+.floating-order{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:18px;z-index:55;display:flex;justify-content:center;pointer-events:none}
+.floating-order .btn{pointer-events:auto;width:min(460px,100%);font-size:1.08rem;padding:17px;box-shadow:var(--shadow)}
+
+/* ===== Menu controls ===== */
+.menu-controls{margin:0 auto 40px;max-width:760px}
+.menu-search{width:100%;background:transparent;border:1px solid var(--line);border-radius:999px;padding:15px 26px;outline:none;font-size:1rem;transition:border-color .25s}
+.menu-search:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;padding:8px 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;white-space:nowrap;color:var(--muted);transition:.25s}
+.chips button:hover{color:var(--text);border-color:var(--gold)}
+.chips button.on{background:var(--text);color:var(--bg);border-color:transparent}
+.cat-block{margin-bottom:64px}
+.cat-title{display:flex;align-items:center;gap:16px;font-size:clamp(1.7rem,5.4vw,2.5rem);font-weight:900;margin-bottom:8px}
+.cat-title::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.cat-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.cat-note{color:var(--gold);font-weight:700;margin-bottom:14px}
+.size-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.size-btns .btn{background:transparent;color:var(--text);border-color:var(--line);padding:9px 18px;font-size:.94rem}
+.size-btns .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.size-badge{display:inline-block;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:900;direction:ltr}
+.drawer .menu-controls{margin-bottom:6px}
+.cat-head-drawer{font-size:1.3rem;font-weight:900;margin:30px 0 6px;display:flex;align-items:center;gap:14px}
+.cat-head-drawer::after{content:"";flex:1;height:1px;background:var(--line)}
+.admin-cat{font-size:1.2rem;font-weight:900;margin:26px 0 12px}
+
+/* ===== Order drawer ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);z-index:80;opacity:0;pointer-events:none;transition:.35s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:90;inset-inline:0;bottom:0;top:4svh;background:var(--bg);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+@media(min-width:760px){.drawer{inset-inline:auto;inset-inline-end:0;top:0;width:min(530px,94vw);border-radius:0;transform:translateX(-110%)}html[dir="rtl"] .drawer{transform:translateX(110%)}.drawer.open{transform:none!important}}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.4rem;font-weight:900}
+.drawer-body{overflow-y:auto;padding:22px 26px 34px;flex:1}
+.order-item{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:18px 2px}
+.order-item .info{flex:1}
+.order-item h4{font-size:1.04rem;font-weight:800}
+.order-item p{color:var(--muted);font-size:.89rem;line-height:1.65;margin-top:3px}
+.order-item .price{margin-top:6px;font-size:.98rem}
+.qty{display:flex;align-items:center;gap:11px}
+.qty button{width:37px;height:37px;border-radius:50%;border:1px solid var(--line);font-size:1.2rem;font-weight:900;display:grid;place-items:center;transition:.25s}
+.qty button:hover{border-color:var(--gold);color:var(--gold)}
+.qty b{min-width:22px;text-align:center;font-size:1.08rem}
+.cart-summary{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:26px 0;line-height:2.05}
+.cart-summary .row{display:flex;justify-content:space-between;gap:14px}
+.cart-summary .total{font-weight:900;font-size:1.16rem;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--gold)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;margin-bottom:7px;font-size:.95rem}
+.field input,.field textarea,.field select{width:100%;background:transparent;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .25s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.field .err{color:var(--red);font-size:.88rem;margin-top:6px;display:none;font-weight:700}
+.field.invalid input{border-color:var(--red)}
+.field.invalid .err{display:block}
+.success{text-align:center;padding:40px 6px}
+.success .big{font-size:3.4rem}
+.success h4{font-size:1.65rem;font-weight:900;margin:14px 0}
+.success p{color:var(--muted);line-height:1.95}
+.order-no{display:inline-block;border:1px dashed var(--gold);color:var(--gold);border-radius:14px;padding:10px 24px;font-weight:900;font-size:1.25rem;margin:16px 0;direction:ltr}
+
+/* ===== Admin ===== */
+#adminView{display:none;padding:116px 0 80px;min-height:100svh}
+body.admin-mode #adminView{display:block}
+body.admin-mode #siteView,body.admin-mode .floating-order{display:none}
+.admin-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:26px}
+.admin-head .logo-img{height:52px}
+.admin-head h2{font-size:1.7rem;font-weight:900}
+.demo-note{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);border-radius:16px;padding:16px 20px;line-height:1.9;margin-bottom:22px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{padding:10px 22px;border-radius:999px;border:1px solid var(--line);font-weight:800;color:var(--muted);transition:.25s}
+.tabs button.on{background:var(--text);color:var(--bg);border-color:transparent}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:22px}
+.panel h3{margin-bottom:18px;font-size:1.3rem;font-weight:900}
+.login-box{max-width:440px;margin:6vh auto;text-align:center}
+.login-box .logo-img{height:74px;margin:0 auto 22px}
+.login-box .field{text-align:right}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{padding:7px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;color:var(--muted);transition:.25s}
+.filters button.on{background:var(--gold);border-color:transparent;color:#171410}
+.order-card{border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;line-height:1.95}
+.order-card .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.badge{padding:3px 14px;border-radius:999px;font-size:.84rem;font-weight:900;border:1px solid var(--line)}
+.badge.new{background:var(--red);border-color:transparent;color:#fff}
+.badge.preparing{background:var(--gold);border-color:transparent;color:#171410}
+.badge.out{background:#3d7ea6;border-color:transparent;color:#fff}
+.badge.delivered{background:var(--green);border-color:transparent;color:#fff}
+.order-card ul{margin:8px 20px}
+.order-card select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+.admin-item{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:15px 2px;flex-wrap:wrap}
+.admin-item .info{flex:1;min-width:180px}
+.check{display:flex;gap:9px;align-items:center;font-weight:800;margin:6px 0 14px}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:13px 26px;border-radius:999px;font-weight:800;z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--muted);padding:38px 10px;line-height:1.9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-in">
+    <img class="logo-img for-dark" src="assets/logo.png" alt="طسطوسة — تشيز لافرز أونلي!"><img class="logo-img for-light" src="assets/logo-dark.png" alt="طسطوسة — تشيز لافرز أونلي!">
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الغامق والفاتح">☀️</button>
+      <button class="btn small" data-open-order>اطلب دلوقتي</button>
+    </div>
+  </div>
+</header>
+
+<main id="siteView">
+  <!-- تجربة السكرول -->
+  <div id="scrollStory">
+    <div class="stage">
+      <h1 class="sr-only">طسطوسة — تشيز لافرز أونلي! طاسة جبنة وسندوتش فرايد</h1>
+      <img class="hero-logo for-dark" src="assets/logo.png" alt="طسطوسة">
+      <img class="hero-logo for-light" src="assets/logo-dark.png" alt="طسطوسة">
+      <span class="tagline">تشيز لافرز أونلي!</span>
+
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 560 460" role="img" aria-label="طاسة جبنة بالفراخ والمشروم وسندوتش فرايد">
+          <defs>
+            <radialGradient id="panGrad" cx="50%" cy="38%" r="75%">
+              <stop offset="0%" stop-color="#4a4a52"/><stop offset="70%" stop-color="#26262c"/><stop offset="100%" stop-color="#141418"/>
+            </radialGradient>
+            <radialGradient id="cheeseGrad" cx="50%" cy="35%" r="80%">
+              <stop offset="0%" stop-color="#ffd75e"/><stop offset="60%" stop-color="#ffb52e"/><stop offset="100%" stop-color="#f28c00"/>
+            </radialGradient>
+            <linearGradient id="bunGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7c873"/><stop offset="100%" stop-color="#d98a2b"/>
+            </linearGradient>
+            <linearGradient id="friedGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8a33d"/><stop offset="100%" stop-color="#b96a12"/>
+            </linearGradient>
+          </defs>
+
+          <!-- الطاسة -->
+          <g id="panScene">
+            <ellipse cx="280" cy="412" rx="185" ry="26" fill="rgba(0,0,0,.35)"/>
+            <rect x="38" y="272" width="72" height="26" rx="13" fill="#1b1b20"/>
+            <rect x="450" y="272" width="72" height="26" rx="13" fill="#1b1b20"/>
+            <path d="M92 268 L468 268 L438 392 Q280 428 122 392 Z" fill="url(#panGrad)"/>
+            <ellipse cx="280" cy="268" rx="188" ry="52" fill="#33333b"/>
+            <ellipse cx="280" cy="264" rx="168" ry="43" fill="#1e1e24"/>
+            <ellipse id="sauceBase" cx="280" cy="264" rx="160" ry="40" fill="#8a4b16" opacity="0"/>
+
+            <g id="chickenGroup"></g>
+            <g id="mushroomGroup"></g>
+
+            <g id="cheeseCover" opacity="0">
+              <path d="M118 262 Q150 214 228 226 Q280 204 338 224 Q420 212 444 258 Q452 292 408 300 Q392 330 366 304 Q330 326 300 302 Q262 330 232 302 Q196 326 172 298 Q116 298 118 262 Z" fill="url(#cheeseGrad)"/>
+              <ellipse cx="218" cy="248" rx="52" ry="15" fill="#ffe08a" opacity=".75"/>
+              <circle cx="330" cy="258" r="9" fill="#ffcf4d"/><circle cx="268" cy="274" r="7" fill="#ffcf4d"/>
+              <circle cx="382" cy="246" r="6" fill="#ffe08a"/><circle cx="180" cy="272" r="6" fill="#ffcf4d"/>
+            </g>
+
+            <g id="cheesePull" opacity="0">
+              <path class="strand" d="M222 238 Q216 170 232 118" stroke="#ffb52e" stroke-width="13" fill="none" stroke-linecap="round"/>
+              <path class="strand" d="M282 230 Q282 160 282 104" stroke="#ffc63e" stroke-width="17" fill="none" stroke-linecap="round"/>
+              <path class="strand" d="M342 238 Q350 172 334 118" stroke="#ffb52e" stroke-width="12" fill="none" stroke-linecap="round"/>
+              <path d="M196 122 Q214 78 282 84 Q352 78 368 120 Q376 154 330 158 Q316 184 292 160 Q262 186 240 158 Q192 156 196 122 Z" fill="url(#cheeseGrad)"/>
+              <ellipse cx="258" cy="112" rx="44" ry="13" fill="#ffe08a" opacity=".8"/>
+            </g>
+
+            <g id="steamGroup" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55">
+              <path class="steam" d="M205 205 Q192 172 206 142 Q220 114 208 86"/>
+              <path class="steam" d="M282 198 Q268 164 283 134 Q298 106 286 76"/>
+              <path class="steam" d="M358 205 Q345 172 359 142 Q373 114 361 86"/>
+            </g>
+          </g>
+
+          <!-- السندوتش الفرايد -->
+          <g id="sandwichScene" opacity="0">
+            <ellipse cx="280" cy="408" rx="180" ry="24" fill="rgba(0,0,0,.35)"/>
+            <g class="sw-layer" data-explode="118">
+              <path d="M118 356 Q280 322 442 356 L430 392 Q280 416 130 392 Z" fill="url(#bunGrad)"/>
+            </g>
+            <g class="sw-layer" data-explode="62">
+              <path d="M112 340 Q150 316 190 340 Q230 364 270 340 Q310 316 350 340 Q400 366 448 338 L448 356 Q400 382 350 358 Q310 334 270 358 Q230 382 190 358 Q148 334 112 358 Z" fill="#7fb069"/>
+              <ellipse cx="196" cy="338" rx="42" ry="13" fill="#e2482e"/>
+              <ellipse cx="366" cy="338" rx="42" ry="13" fill="#e2482e"/>
+            </g>
+            <g class="sw-layer" data-explode="6">
+              <path d="M104 316 Q96 282 140 276 Q152 252 192 262 Q214 238 254 254 Q286 234 322 252 Q360 236 388 260 Q434 252 446 284 Q470 306 440 324 Q280 350 124 330 Q100 330 104 316 Z" fill="url(#friedGrad)"/>
+              <circle cx="180" cy="292" r="9" fill="#c97a1a"/><circle cx="262" cy="282" r="11" fill="#c97a1a"/>
+              <circle cx="348" cy="294" r="9" fill="#c97a1a"/><circle cx="224" cy="310" r="7" fill="#a85d0d"/>
+              <circle cx="312" cy="312" r="7" fill="#a85d0d"/>
+            </g>
+            <g class="sw-layer" data-explode="-52">
+              <path d="M118 262 Q280 232 442 262 L442 282 Q416 282 410 312 Q402 340 384 306 Q376 286 350 288 Q336 326 316 292 Q300 268 272 276 Q254 314 236 280 Q218 254 192 266 Q176 300 160 270 Q140 246 118 262 Z" fill="url(#cheeseGrad)"/>
+            </g>
+            <g class="sw-layer" data-explode="-118">
+              <path d="M112 258 Q122 150 280 142 Q438 150 448 258 Q280 288 112 258 Z" fill="url(#bunGrad)"/>
+              <ellipse cx="280" cy="178" rx="118" ry="26" fill="#ffd98f" opacity=".65"/>
+              <g fill="#fff3d6">
+                <ellipse cx="205" cy="196" rx="13" ry="6" transform="rotate(-18 205 196)"/>
+                <ellipse cx="282" cy="178" rx="13" ry="6" transform="rotate(10 282 178)"/>
+                <ellipse cx="356" cy="198" rx="13" ry="6" transform="rotate(22 356 198)"/>
+                <ellipse cx="244" cy="222" rx="12" ry="6" transform="rotate(14 244 222)"/>
+                <ellipse cx="326" cy="224" rx="12" ry="6" transform="rotate(-14 326 224)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <img class="photo" id="panPhoto" src="assets/pan.webp" alt="">
+        <img class="photo" id="sandwichPhoto" src="assets/sandwich.webp" alt="">
+      </div>
+
+      <div class="caption" id="storyCaption">طاسة واحدة.<small>انزل وشوفها بتتعمل قدامك</small></div>
+      <div class="progress" aria-hidden="true"><i id="storyProgress"></i></div>
+      <button class="btn red" id="storyCta" data-open-order>اطلب دلوقتي</button>
+      <div class="scroll-hint" id="scrollHint">انزل لتحت ↓</div>
+    </div>
+  </div>
+
+  <section class="block" id="menuSection">
+    <div class="wrap">
+      <h2 class="title">المنيو</h2>
+      <p class="lead">كل صنف، كل حجم، كل سعر. اختار واطلب في ثواني.</p>
+      <div class="menu-controls">
+        <input class="menu-search" id="menuSearch" type="search" placeholder="دوّر على صنف… طاسة، زنجر، باستا">
+        <div class="chips" id="menuChips"></div>
+      </div>
+      <div id="publicMenu"><div class="empty">جاري تحميل المنيو…</div></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <h2 class="title">تطلب إزاي؟</h2>
+      <p class="lead">ثلاث خطوات. وبس.</p>
+      <div class="steps">
+        <div class="step"><b>١</b><h3>اختار أكلك</h3><p>افتح المنيو واختار الأصناف والكميات.</p></div>
+        <div class="step"><b>٢</b><h3>سيب بياناتك</h3><p>اسمك ورقم موبايلك وعنوانك بالتفصيل.</p></div>
+        <div class="step"><b>٣</b><h3>استنى الطاسة</h3><p>طلبك بيظهر عندنا فورًا ونبدأ نجهزه.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contactSection">
+    <div class="wrap">
+      <h2 class="title">كلمنا</h2>
+      <p class="lead">من 2 ظهرًا حتى 4 فجرًا، إحنا صاحيين عشانك.</p>
+      <div class="contact-box" id="contactBox">بيانات التواصل هتظهر هنا قريبًا.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <img class="logo-img for-dark" src="assets/logo.png" alt="طسطوسة">
+      <img class="logo-img for-light" src="assets/logo-dark.png" alt="طسطوسة">
+      <p style="margin:6px 0 16px;color:var(--gold);font-weight:800">تشيز لافرز أونلي!</p>
+      <a href="#admin">دخول الأدمين</a>
+    </div>
+  </footer>
+</main>
+
+<div class="floating-order"><button class="btn red" data-open-order>اطلب دلوقتي</button></div>
+
+<!-- درج الطلب -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="orderDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>طلبك من طسطوسة</h3>
+    <button class="icon-btn" id="closeDrawer" aria-label="إغلاق" style="margin-inline-start:auto">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div id="orderStep">
+      <div class="menu-controls">
+        <input class="menu-search" id="drawerSearch" type="search" placeholder="دوّر على صنف…">
+        <div class="chips" id="drawerChips"></div>
+      </div>
+      <div id="orderMenu"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+      <form id="checkoutForm" novalidate>
+        <div class="field" id="fName"><label for="custName">الاسم</label><input id="custName" autocomplete="name" placeholder="اسمك الكريم"><div class="err">من فضلك اكتب اسمك.</div></div>
+        <div class="field" id="fPhone"><label for="custPhone">رقم الموبايل</label><input id="custPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"><div class="err">اكتب رقم موبايل مصري صحيح: 11 رقم ويبدأ بـ 01.</div></div>
+        <div class="field" id="fAddress"><label for="custAddress">العنوان بالتفصيل</label><textarea id="custAddress" rows="2" placeholder="الشارع، العمارة، الدور، علامة مميزة…"></textarea><div class="err">من فضلك اكتب عنوان التوصيل.</div></div>
+        <div class="field"><label for="custNotes">ملاحظات (اختياري)</label><textarea id="custNotes" rows="2" placeholder="من غير مشروم؟ جبنة زيادة؟ قولنا…"></textarea></div>
+        <button class="btn" type="submit" id="submitOrder" style="width:100%;font-size:1.1rem;padding:16px">تأكيد الطلب</button>
+      </form>
+    </div>
+    <div id="successStep" style="display:none"></div>
+  </div>
+</aside>
+
+<!-- ===== لوحة الأدمين ===== -->
+<main id="adminView">
+  <div class="wrap">
+    <div id="adminLogin" class="panel login-box">
+      <img class="logo-img for-dark" src="assets/logo.png" alt="طسطوسة"><img class="logo-img for-light" src="assets/logo-dark.png" alt="طسطوسة"><h3>دخول الأدمين</h3>
+      <div id="loginDemoNote"></div>
+      <form id="loginForm">
+        <div class="field" id="emailField"><label for="adminEmail">البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label for="adminPass">كلمة السر</label><input id="adminPass" type="password" autocomplete="current-password"></div>
+        <button class="btn" style="width:100%;padding:15px" type="submit">دخول</button>
+      </form>
+      <p class="muted" style="margin-top:16px;text-align:center"><a href="#" id="backToSite">← الرجوع للموقع</a></p>
+    </div>
+
+    <div id="adminPanel" style="display:none">
+      <div class="admin-head">
+        <img class="logo-img for-dark" src="assets/logo.png" alt="طسطوسة"><img class="logo-img for-light" src="assets/logo-dark.png" alt="طسطوسة"><h2>لوحة التحكم</h2>
+        <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost small" id="refreshAdmin">تحديث ↻</button>
+          <a class="btn ghost small" href="#" id="viewSite" style="text-decoration:none">عرض الموقع</a>
+          <button class="btn danger small" id="logoutBtn">خروج</button>
+        </div>
+      </div>
+      <div id="adminDemoNote"></div>
+      <div class="tabs">
+        <button data-tab="orders" class="on">الطلبات <span id="newCount"></span></button>
+        <button data-tab="menu">المنيو</button>
+        <button data-tab="settings">الإعدادات والتواصل</button>
+      </div>
+
+      <div class="panel" data-panel="orders">
+        <h3>قسم الطلبات</h3>
+        <div class="filters" id="orderFilters">
+          <button data-filter="all" class="on">الكل</button>
+          <button data-filter="new">جديد</button>
+          <button data-filter="preparing">بيتجهز</button>
+          <button data-filter="out">طلع للتوصيل</button>
+          <button data-filter="delivered">اتسلم</button>
+        </div>
+        <div id="ordersList"><div class="empty">جاري تحميل الطلبات…</div></div>
+      </div>
+
+      <div class="panel" data-panel="menu" style="display:none">
+        <h3>إدارة المنيو</h3>
+        <form id="menuForm">
+          <input type="hidden" id="itemId">
+          <div class="grid2">
+            <div class="field"><label for="itemName">اسم الصنف</label><input id="itemName" required></div>
+            <div class="field"><label for="itemPrice">السعر (جنيه)</label><input id="itemPrice" type="number" min="0" step="0.5" inputmode="decimal"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="itemCategory">القسم</label><input id="itemCategory" list="categoryList" placeholder="مثال: طاسات اللحوم"><datalist id="categoryList"></datalist></div>
+            <div class="field"><label for="itemSize">الحجم (M / L / X2 — فاضي لو سعر واحد)</label><input id="itemSize" dir="ltr" style="text-align:right"></div>
+          </div>
+          <div class="field"><label for="itemDesc">الوصف</label><textarea id="itemDesc" rows="2"></textarea></div>
+          <div class="grid2">
+            <div class="field"><label for="itemSort">ترتيب الظهور</label><input id="itemSort" type="number" step="1" value="0"></div>
+            <label class="check"><input type="checkbox" id="itemActive" checked> الصنف ظاهر في المنيو</label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn small" type="submit" id="saveItemBtn">حفظ الصنف</button>
+            <button class="btn ghost small" type="button" id="cancelEditBtn" style="display:none">إلغاء التعديل</button>
+          </div>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+        <div id="adminMenuList"></div>
+      </div>
+
+      <div class="panel" data-panel="settings" style="display:none">
+        <h3>إعدادات التواصل والتوصيل</h3>
+        <form id="settingsForm">
+          <div class="grid2">
+            <div class="field"><label for="setPhone">أرقام التواصل (افصل بينها بفاصلة)</label><input id="setPhone" inputmode="tel" dir="ltr" style="text-align:right"></div>
+            <div class="field"><label for="setWhatsapp">رقم واتساب</label><input id="setWhatsapp" inputmode="tel" dir="ltr" style="text-align:right"></div>
+          </div>
+          <div class="field"><label for="setAddress">عنوان المطعم</label><input id="setAddress"></div>
+          <div class="grid2">
+            <div class="field"><label for="setHours">مواعيد العمل</label><input id="setHours" placeholder="مثال: يوميًا من … إلى …"></div>
+            <div class="field"><label for="setDelivery">رسوم التوصيل (جنيه) — فاضي لو مش متحددة</label><input id="setDelivery" type="number" min="0" step="0.5" inputmode="decimal"></div>
+          </div>
+          <button class="btn small" type="submit">حفظ الإعدادات</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const CFG = window.TASTOUSA_CONFIG || {};
+const SUPABASE_URL = (CFG.SUPABASE_URL || "").replace(/\/+$/, "");
+const SUPABASE_ANON_KEY = CFG.SUPABASE_ANON_KEY || "";
+const IS_DEMO = !(SUPABASE_URL && SUPABASE_ANON_KEY);
+const DEMO_ADMIN_PASSWORD = "tastousa-admin";
+const STATUS_LABELS = { new:"جديد", preparing:"بيتجهز", out:"طلع للتوصيل", delivered:"اتسلم" };
+
+function esc(v){ return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3200); }
+function fmtPrice(p){ return (p===null||p===undefined||p==="") ? "السعر غير محدد" : (Number(p).toLocaleString("ar-EG") + " ج.م"); }
+function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : "id-"+Date.now()+"-"+Math.random().toString(16).slice(2)); }
+
+/* ===== الوضع الغامق / الفاتح ===== */
+(function initTheme(){
+  const saved = localStorage.getItem("tastousa_theme");
+  if(saved) document.documentElement.dataset.theme = saved;
+  const btn = $("#themeBtn");
+  const paint = () => btn.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+  paint();
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("tastousa_theme", next);
+    paint();
+  });
+})();
+
+/* ===== تجربة السكرول ===== */
+(function story(){
+  const chickenSpots = [[196,252],[252,240],[312,246],[362,258],[226,274],[292,270],[340,282],[262,288]];
+  const mushroomSpots = [[214,246],[282,236],[348,248],[246,280],[322,284],[384,270]];
+  $("#chickenGroup").innerHTML = chickenSpots.map(([x,y],i) =>
+    `<g class="chicken-piece" data-i="${i}"><path d="M${x-30} ${y} Q${x-32} ${y-22} ${x-4} ${y-20} Q${x+30} ${y-24} ${x+30} ${y+2} Q${x+28} ${y+20} ${x} ${y+18} Q${x-28} ${y+20} ${x-30} ${y} Z" fill="#e9b96f"/><path d="M${x-18} ${y-12} L${x-8} ${y+12} M${x+2} ${y-14} L${x+12} ${y+10}" stroke="#a8641c" stroke-width="5" stroke-linecap="round"/></g>`).join("");
+  $("#mushroomGroup").innerHTML = mushroomSpots.map(([x,y],i) =>
+    `<g class="mushroom-piece" data-i="${i}"><rect x="${x-7}" y="${y}" width="14" height="20" rx="6" fill="#f3e2c7"/><path d="M${x-26} ${y+4} Q${x} ${y-28} ${x+26} ${y+4} Q${x} ${y+12} ${x-26} ${y+4} Z" fill="#9c6b43"/><circle cx="${x-9}" cy="${y-8}" r="4" fill="#c99a68"/><circle cx="${x+10}" cy="${y-6}" r="3" fill="#c99a68"/></g>`).join("");
+
+  const captions = [
+    ["طاسة واحدة.","انزل وشوفها بتتعمل قدامك"],
+    ["فراخ متبلة.","تنزل الأول وتاخد لونها"],
+    ["مشروم فوقها.","الطعم بيتبني طبقة طبقة"],
+    ["جبنة سايحة.","تغطي كل حاجة"],
+    ["الشدة دي.","هي اللحظة اللي جاي عشانها"],
+    ["وسندوتش فرايد.","طبقاته تتفكك وتتجمع في جبنة"],
+    ["جاهز تدوق؟","تشيز لافرز أونلي!"]
+  ];
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const seg = (p,a,b) => clamp01((p-a)/(b-a));
+  const ease = t => 1 - Math.pow(1-t, 3);
+  let panPhotoOk=false, sandwichPhotoOk=false;
+  [["#panPhoto",v=>panPhotoOk=v],["#sandwichPhoto",v=>sandwichPhotoOk=v]].forEach(([sel,set])=>{
+    const img=$(sel), probe=new Image();
+    probe.onload=()=>{ set(true); img.style.display="block"; update(); };
+    probe.onerror=()=>{ img.remove(); };
+    probe.src=img.getAttribute("src");
+  });
+
+  function update(){
+    const box = $("#scrollStory"), rect = box.getBoundingClientRect();
+    const total = box.offsetHeight - innerHeight;
+    const p = clamp01(-rect.top / Math.max(total,1));
+
+    const panIn = ease(seg(p,0,.10));
+    $("#panScene").style.opacity = panIn * (1 - seg(p,.66,.74));
+    $("#panScene").style.transform = `translateY(${(1-panIn)*70}px) scale(${.86+.14*panIn})`;
+    $("#panScene").style.transformOrigin = "280px 300px";
+    $("#sauceBase").style.opacity = seg(p,.08,.16);
+
+    $$(".chicken-piece").forEach((el,i)=>{
+      const t = ease(seg(p,.12+i*.014,.24+i*.014));
+      el.style.opacity = t;
+      el.style.transform = `translateY(${(1-t)*-230}px) rotate(${(1-t)*(i%2? -24:24)}deg)`;
+    });
+    $$(".mushroom-piece").forEach((el,i)=>{
+      const t = ease(seg(p,.28+i*.016,.40+i*.016));
+      el.style.opacity = t;
+      el.style.transform = `translateY(${(1-t)*-240}px) rotate(${(1-t)*(i%2? 30:-30)}deg)`;
+    });
+    const melt = ease(seg(p,.42,.54));
+    $("#cheeseCover").style.opacity = melt;
+    $("#cheeseCover").style.transform = `scale(${.55+.45*melt})`;
+    $("#cheeseCover").style.transformOrigin = "280px 262px";
+    const pull = ease(seg(p,.54,.66));
+    $("#cheesePull").style.opacity = pull;
+    $("#cheesePull").style.transform = `translateY(${(1-pull)*46}px) scaleY(${.35+.65*pull})`;
+    $("#cheesePull").style.transformOrigin = "280px 250px";
+    $$(".steam").forEach((el,i)=>{ el.style.opacity = seg(p,.44,.56) * (0.55+0.3*Math.sin(Date.now()/600+i)); });
+
+    const swIn = seg(p,.68,.76);
+    const explode = ease(seg(p,.76,.86)) * (1 - ease(seg(p,.88,.96)));
+    $("#sandwichScene").style.opacity = swIn;
+    $("#sandwichScene").style.transform = `scale(${.88+.12*ease(swIn)})`;
+    $("#sandwichScene").style.transformOrigin = "280px 300px";
+    $$(".sw-layer").forEach(el=>{
+      el.style.transform = `translateY(${Number(el.dataset.explode)*explode}px)`;
+    });
+
+    if(panPhotoOk) $("#panPhoto").style.opacity = seg(p,.56,.64) * (1-seg(p,.66,.74));
+    if(sandwichPhotoOk) $("#sandwichPhoto").style.opacity = seg(p,.90,.97);
+
+    const stageIdx = Math.min(6, Math.floor(p*7));
+    const cap = $("#storyCaption");
+    if(cap.dataset.idx != stageIdx){
+      cap.dataset.idx = stageIdx;
+      cap.classList.add("swap");
+      setTimeout(()=>{
+        cap.innerHTML = esc(captions[stageIdx][0]) + "<small>" + esc(captions[stageIdx][1]) + "</small>";
+        cap.classList.remove("swap");
+      }, 160);
+    }
+    $("#storyProgress").style.width = (p*100).toFixed(1) + "%";
+    $("#storyCta").classList.toggle("show", p>.93);
+    $("#scrollHint").style.opacity = p>.05 ? 0 : 1;
+  }
+  addEventListener("scroll", () => requestAnimationFrame(update), {passive:true});
+  addEventListener("resize", update);
+  update();
+})();
+
+/* ===== طبقة البيانات: Supabase أو وضع تجريبي محلي ===== */
+const LS = { menu:"tastousa_menu_v2", orders:"tastousa_orders", settings:"tastousa_settings_v3" };
+const SEED_MENU = [
+  { id:"m001", category:"طاسات الفراخ الفريش", name:"طاسة فرايد تشيكن", size:"M", description:"صدر فراخ فريش، صوص جبنة، سلامي، زتون شرايح، فلفل ألوان", price:140, is_active:true, sort_order:1 },
+  { id:"m002", category:"طاسات الفراخ الفريش", name:"طاسة فرايد تشيكن", size:"L", description:"صدر فراخ فريش، صوص جبنة، سلامي، زتون شرايح، فلفل ألوان", price:170, is_active:true, sort_order:2 },
+  { id:"m003", category:"طاسات الفراخ الفريش", name:"طاسة زنجر", size:"M", description:"صدر فراخ فريش، صوص جبنة، زتون شرايح، فلفل ألوان", price:140, is_active:true, sort_order:3 },
+  { id:"m004", category:"طاسات الفراخ الفريش", name:"طاسة زنجر", size:"L", description:"صدر فراخ فريش، صوص جبنة، زتون شرايح، فلفل ألوان", price:170, is_active:true, sort_order:4 },
+  { id:"m005", category:"طاسات الفراخ الفريش", name:"طاسة شيش طاووق", size:"M", description:"شيش طاووق، صوص جبنة، زتون شرايح، فلفل ألوان", price:130, is_active:true, sort_order:5 },
+  { id:"m006", category:"طاسات الفراخ الفريش", name:"طاسة شيش طاووق", size:"L", description:"شيش طاووق، صوص جبنة، زتون شرايح، فلفل ألوان", price:160, is_active:true, sort_order:6 },
+  { id:"m007", category:"طاسات الفراخ المقرمشة", name:"طاسة فرايد تشيكن", size:"M", description:"صدر فراخ مقرمشة، صوص جبنة، سلامي، زتون شرايح، فلفل ألوان", price:125, is_active:true, sort_order:7 },
+  { id:"m008", category:"طاسات الفراخ المقرمشة", name:"طاسة فرايد تشيكن", size:"L", description:"صدر فراخ مقرمشة، صوص جبنة، سلامي، زتون شرايح، فلفل ألوان", price:150, is_active:true, sort_order:8 },
+  { id:"m009", category:"طاسات الفراخ المقرمشة", name:"طاسة زنجر", size:"M", description:"صدر فراخ مقرمشة، صوص جبنة، زتون شرايح، فلفل ألوان", price:125, is_active:true, sort_order:9 },
+  { id:"m010", category:"طاسات الفراخ المقرمشة", name:"طاسة زنجر", size:"L", description:"صدر فراخ مقرمشة، صوص جبنة، زتون شرايح، فلفل ألوان", price:150, is_active:true, sort_order:10 },
+  { id:"m011", category:"طاسات الفراخ المقرمشة", name:"طاسة شيش طاووق", size:"M", description:"شيش طاووق، صوص جبنة، زتون شرايح، فلفل ألوان", price:130, is_active:true, sort_order:11 },
+  { id:"m012", category:"طاسات الفراخ المقرمشة", name:"طاسة شيش طاووق", size:"L", description:"شيش طاووق، صوص جبنة، زتون شرايح، فلفل ألوان", price:160, is_active:true, sort_order:12 },
+  { id:"m013", category:"طاسات الفراخ المقرمشة", name:"طاسة الفريدو", size:"M", description:"قطع فراخ، بطاطس، صوص جبنة، صوص وايت", price:135, is_active:true, sort_order:13 },
+  { id:"m014", category:"طاسات الفراخ المقرمشة", name:"طاسة الفريدو", size:"L", description:"قطع فراخ، بطاطس، صوص جبنة، صوص وايت", price:170, is_active:true, sort_order:14 },
+  { id:"m015", category:"طاسات الفراخ المقرمشة", name:"طاسة كوردن بلو", size:"M", description:"كوردن بلو، صوص جبنة، زتون شرايح، فلفل ألوان", price:150, is_active:true, sort_order:15 },
+  { id:"m016", category:"طاسات الفراخ المقرمشة", name:"طاسة كوردن بلو", size:"L", description:"كوردن بلو، صوص جبنة، زتون شرايح، فلفل ألوان", price:175, is_active:true, sort_order:16 },
+  { id:"m017", category:"طاسات اللحوم", name:"طاسة سجق", size:"M", description:"سجق اسكندراني، صوص جبنة، زيتون شرايح، فلفل ألوان", price:120, is_active:true, sort_order:17 },
+  { id:"m018", category:"طاسات اللحوم", name:"طاسة سجق", size:"L", description:"سجق اسكندراني، صوص جبنة، زيتون شرايح، فلفل ألوان", price:140, is_active:true, sort_order:18 },
+  { id:"m019", category:"طاسات اللحوم", name:"طاسة سوسيس", size:"M", description:"سوسيس مكسيكان، صوص جبنة، زيتون شرايح، مشروم، فلفل ألوان", price:120, is_active:true, sort_order:19 },
+  { id:"m020", category:"طاسات اللحوم", name:"طاسة سوسيس", size:"L", description:"سوسيس مكسيكان، صوص جبنة، زيتون شرايح، مشروم، فلفل ألوان", price:140, is_active:true, sort_order:20 },
+  { id:"m021", category:"طاسات اللحوم", name:"طاسة بسطرمة", size:"M", description:"بسطرمة، صوص جبنة", price:100, is_active:true, sort_order:21 },
+  { id:"m022", category:"طاسات اللحوم", name:"طاسة بسطرمة", size:"L", description:"بسطرمة، صوص جبنة", price:125, is_active:true, sort_order:22 },
+  { id:"m023", category:"طاسات اللحوم", name:"طاسة برجر لحم", size:"M", description:"برجر لحم، صوص جبنة", price:110, is_active:true, sort_order:23 },
+  { id:"m024", category:"طاسات اللحوم", name:"طاسة برجر لحم", size:"L", description:"برجر لحم، صوص جبنة", price:135, is_active:true, sort_order:24 },
+  { id:"m025", category:"طاسات اللحوم", name:"طاسة كفتة", size:"M", description:"قطع كفتة مشوية، صوص جبنة", price:110, is_active:true, sort_order:25 },
+  { id:"m026", category:"طاسات اللحوم", name:"طاسة كفتة", size:"L", description:"قطع كفتة مشوية، صوص جبنة", price:135, is_active:true, sort_order:26 },
+  { id:"m027", category:"طاسات اللحوم", name:"طاسة سلامي", size:"M", description:"شرائح سلامي مدخن، صوص جبنة", price:100, is_active:true, sort_order:27 },
+  { id:"m028", category:"طاسات اللحوم", name:"طاسة سلامي", size:"L", description:"شرائح سلامي مدخن، صوص جبنة", price:120, is_active:true, sort_order:28 },
+  { id:"m029", category:"طاسات اللحوم", name:"طاسة ميكس لحوم", size:"M", description:"سجق مدخن، هوت دوج، صوص جبنة، فلفل ألوان، زيتون شرايح", price:140, is_active:true, sort_order:29 },
+  { id:"m030", category:"طاسات اللحوم", name:"طاسة ميكس لحوم", size:"L", description:"سجق مدخن، هوت دوج، صوص جبنة، فلفل ألوان، زيتون شرايح", price:170, is_active:true, sort_order:30 },
+  { id:"m031", category:"سندوتشات الفرايد تشيكن الفريش", name:"تشيز فرايد", size:"M", description:"صدر فراخ فريش، جبنة شيدر، خس، خيار مخلل، هالبينو، رانش", price:140, is_active:true, sort_order:31 },
+  { id:"m032", category:"سندوتشات الفرايد تشيكن الفريش", name:"تشيز فرايد", size:"X2", description:"صدر فراخ فريش، جبنة شيدر، خس، خيار مخلل، هالبينو، رانش", price:180, is_active:true, sort_order:32 },
+  { id:"m033", category:"سندوتشات الفرايد تشيكن الفريش", name:"ستيكس تشيكن", size:"M", description:"صدر فراخ فريش، بيف تركي، موتزاريلا ستيكس، خيار مخلل، خس، صوص تيستي", price:150, is_active:true, sort_order:33 },
+  { id:"m034", category:"سندوتشات الفرايد تشيكن الفريش", name:"ستيكس تشيكن", size:"X2", description:"صدر فراخ فريش، بيف تركي، موتزاريلا ستيكس، خيار مخلل، خس، صوص تيستي", price:190, is_active:true, sort_order:34 },
+  { id:"m035", category:"سندوتشات الفرايد تشيكن الفريش", name:"طسطوسة تشيكن", size:"M", description:"صدر فراخ فريش، بيف بقري، تركي، صوص رانش، خيار مخلل، خس، هالبينو، موتزاريلا ستيكس، صوص تيستي، صوص شيدر", price:160, is_active:true, sort_order:35 },
+  { id:"m036", category:"سندوتشات الفرايد تشيكن الفريش", name:"طسطوسة تشيكن", size:"X2", description:"صدر فراخ فريش، بيف بقري، تركي، صوص رانش، خيار مخلل، خس، هالبينو، موتزاريلا ستيكس، صوص تيستي، صوص شيدر", price:200, is_active:true, sort_order:36 },
+  { id:"m037", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"تشيز فرايد", size:"M", description:"صدر فراخ مقرمشة، جبنة شيدر، خس، خيار مخلل، هالبينو، رانش", price:120, is_active:true, sort_order:37 },
+  { id:"m038", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"تشيز فرايد", size:"X2", description:"صدر فراخ مقرمشة، جبنة شيدر، خس، خيار مخلل، هالبينو، رانش", price:160, is_active:true, sort_order:38 },
+  { id:"m039", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"ستيكس تشيكن", size:"M", description:"صدر فراخ مقرمشة، بيف تركي، موتزاريلا ستيكس، خيار مخلل، خس، صوص تيستي", price:130, is_active:true, sort_order:39 },
+  { id:"m040", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"ستيكس تشيكن", size:"X2", description:"صدر فراخ مقرمشة، بيف تركي، موتزاريلا ستيكس، خيار مخلل، خس، صوص تيستي", price:170, is_active:true, sort_order:40 },
+  { id:"m041", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"طسطوسة تشيكن", size:"M", description:"صدر فراخ مقرمشة، بيف بقري، تركي، صوص رانش، خيار مخلل، خس، هالبينو، موتزاريلا ستيكس، صوص تيستي، صوص شيدر", price:140, is_active:true, sort_order:41 },
+  { id:"m042", category:"سندوتشات الفرايد تشيكن المقرمشة", name:"طسطوسة تشيكن", size:"X2", description:"صدر فراخ مقرمشة، بيف بقري، تركي، صوص رانش، خيار مخلل، خس، هالبينو، موتزاريلا ستيكس، صوص تيستي، صوص شيدر", price:180, is_active:true, sort_order:42 },
+  { id:"m043", category:"البرجر", name:"تشيز بيف", size:"M", description:"قطعة برجر 120 جرام، سلايس جبنة امريكي، كابوتشا، خيار، صوص تيكساس", price:145, is_active:true, sort_order:43 },
+  { id:"m044", category:"البرجر", name:"تشيز بيف", size:"X2", description:"قطعة برجر 120 جرام، سلايس جبنة امريكي، كابوتشا، خيار، صوص تيكساس", price:190, is_active:true, sort_order:44 },
+  { id:"m045", category:"البرجر", name:"ميكس طسطوسة", size:"", description:"قطعة برجر 120 جرام، 2 قطعة ستربس، كابوتشا، خيار، صوص تيكساس", price:175, is_active:true, sort_order:45 },
+  { id:"m046", category:"البرجر", name:"سموكد طسطوسة", size:"", description:"برجر محشي جبنة 225 جرام، كابوتشا، خيار، صوص تيكساس", price:195, is_active:true, sort_order:46 },
+  { id:"m047", category:"سندوتشات الفرنساوي", name:"بطاطس شيدر", size:"", description:"", price:50, is_active:true, sort_order:47 },
+  { id:"m048", category:"سندوتشات الفرنساوي", name:"كوردن بلو", size:"", description:"", price:120, is_active:true, sort_order:48 },
+  { id:"m049", category:"سندوتشات الفرنساوي", name:"فرايد تشيكن", size:"", description:"", price:120, is_active:true, sort_order:49 },
+  { id:"m050", category:"سندوتشات الفرنساوي", name:"شيش طاووق", size:"", description:"", price:115, is_active:true, sort_order:50 },
+  { id:"m051", category:"سندوتشات الفرنساوي", name:"طسطوسة فاهيتا", size:"", description:"", price:125, is_active:true, sort_order:51 },
+  { id:"m052", category:"الباستا", name:"مكرونة ماك تشيز", size:"", description:"مكرونة كوع، صوص جبنة سايحة، ميكس جبنة", price:100, is_active:true, sort_order:52 },
+  { id:"m053", category:"الباستا", name:"ماك تشيز فرايد", size:"", description:"مكرونة كوع، صدر مقرمشة، صوص جبنة سايحة", price:140, is_active:true, sort_order:53 },
+  { id:"m054", category:"الباستا", name:"ماك تشيز طسطوسة", size:"", description:"مكرونة كوع، صدر فراخ جريل، مشروم، زيتون، صوص جبنة", price:145, is_active:true, sort_order:54 },
+  { id:"m055", category:"الباستا", name:"مكرونة الفريدو", size:"", description:"مكرونة قلم، قطع فراخ، وايت صوص، مشروم، زيتون، فلفل ألوان", price:135, is_active:true, sort_order:55 },
+  { id:"m056", category:"الباستا", name:"مكرونة نجريسكو", size:"", description:"مكرونة قلم، قطع فراخ، وايت صوص، جبنة موتزاريلا، زيتون، فلفل ألوان", price:110, is_active:true, sort_order:56 },
+  { id:"m057", category:"الباستا", name:"مكرونة فرايد تشيكن", size:"", description:"مكرونة قلم، فراخ مقرمشة، وايت صوص، سلامي، جبنة موتزاريلا، مشروم، زيتون، فلفل ألوان", price:140, is_active:true, sort_order:57 },
+  { id:"m058", category:"الباستا", name:"مكرونة طسطوسة بومب", size:"", description:"سوسيس، سجق متشوح، صوص جبنة، بصل مكرمل، ماك اند تشيز، بطاطس بالخلطة السحرية، سويت شيلي، فلفل ألوان", price:150, is_active:true, sort_order:58 },
+  { id:"m059", category:"الباستا", name:"مكرونة ماك فاير", size:"", description:"قطع فراخ جريلد بالتوابل الخاصة، شيتوس، ماك اند تشيز، بصل مكرمل، سويت شيلي، هالبينو/ذرة حلوة، فلفل ألوان", price:160, is_active:true, sort_order:59 },
+  { id:"m060", category:"الباستا", name:"مكرونة ماك سوبر طسطوسة", size:"", description:"قطع فراخ فرايد، ماك اند تشيز، بطاطس بالخلطة السحرية، مشروم متشوح، بصل مكرمل، سويت شيلي، صوص تيكساس، فلفل ألوان", price:150, is_active:true, sort_order:60 },
+  { id:"m061", category:"الوافل", name:"وافل وايت", size:"", description:"", price:55, is_active:true, sort_order:61 },
+  { id:"m062", category:"الوافل", name:"وافل شوكليت", size:"", description:"", price:55, is_active:true, sort_order:62 },
+  { id:"m063", category:"الوافل", name:"ميني وافل", size:"", description:"", price:60, is_active:true, sort_order:63 },
+  { id:"m064", category:"أطباق البطاطس", name:"لوديد فرايز", size:"", description:"بطاطس، فرايد تشيكن، صوص بافلو، صوص باربكيو، صوص تيكساس", price:110, is_active:true, sort_order:64 },
+  { id:"m065", category:"أطباق البطاطس", name:"طبق بطاطس شيدر", size:"", description:"", price:60, is_active:true, sort_order:65 },
+  { id:"m066", category:"أطباق البطاطس", name:"طبق بطاطس نجريسكو", size:"", description:"قطع فراخ مقرمشة، بطاطس، صوص جبنة، وايت صوص", price:100, is_active:true, sort_order:66 },
+  { id:"m067", category:"أطباق البطاطس", name:"طاسة امريكان بطاطس", size:"", description:"سجق، بطاطس، صوص جبنة، صوص شيلي، هالبينو", price:90, is_active:true, sort_order:67 },
+  { id:"m068", category:"أطباق البطاطس", name:"باكت بطاطس بالخلطة السحرية", size:"", description:"", price:30, is_active:true, sort_order:68 },
+  { id:"m069", category:"الإضافات", name:"اضافة فراخ", size:"", description:"", price:40, is_active:true, sort_order:69 },
+  { id:"m070", category:"الإضافات", name:"كلو سلو", size:"", description:"", price:20, is_active:true, sort_order:70 },
+  { id:"m071", category:"الإضافات", name:"عيش فينو (4 صوابع)", size:"", description:"", price:10, is_active:true, sort_order:71 },
+  { id:"m072", category:"الإضافات", name:"اضافة لقمة كيزر", size:"", description:"", price:15, is_active:true, sort_order:72 },
+  { id:"m073", category:"الإضافات", name:"اضافة صوص", size:"", description:"", price:15, is_active:true, sort_order:73 },
+  { id:"m074", category:"المشروبات", name:"في كولا", size:"", description:"", price:25, is_active:true, sort_order:74 },
+  { id:"m075", category:"المشروبات", name:"في كولا سفن", size:"", description:"", price:25, is_active:true, sort_order:75 },
+  { id:"m076", category:"المشروبات", name:"بيبسي", size:"", description:"", price:20, is_active:true, sort_order:76 },
+  { id:"m077", category:"المشروبات", name:"لتر بيبسي", size:"", description:"", price:40, is_active:true, sort_order:77 }
+];
+const SEED_SETTINGS = { phone:"01131104001,01131104002,01031894241", whatsapp:"01131104001,01131104002,01031894241", address:"بجوار كافيه سفن ستار بطريق 11", hours:"من 2 ظهرًا حتى 4 فجرًا", delivery_fee:null };
+function lsGet(key, fallback){ try{ const v=JSON.parse(localStorage.getItem(key)); return v ?? structuredClone(fallback); }catch{ return structuredClone(fallback); } }
+function lsSet(key, v){ localStorage.setItem(key, JSON.stringify(v)); }
+if(IS_DEMO){
+  // ترحيل من النسخة التجريبية القديمة (صنفان مؤقتان): المنيو والإعدادات بمفاتيح جديدة،
+  // والطلبات التجريبية القديمة بتفضل زي ما هي على نفس المفتاح.
+  if(!localStorage.getItem(LS.menu)) lsSet(LS.menu, SEED_MENU);
+  if(!localStorage.getItem(LS.orders)) lsSet(LS.orders, []);
+  if(!localStorage.getItem(LS.settings)){
+    let merged = structuredClone(SEED_SETTINGS);
+    try{
+      const old = JSON.parse(localStorage.getItem("tastousa_settings_v2") || localStorage.getItem("tastousa_settings") || "null");
+      if(old) for(const k of Object.keys(merged))
+        if(old[k] !== "" && old[k] !== null && old[k] !== undefined) merged[k] = old[k];
+    }catch{}
+    lsSet(LS.settings, merged);
+  }
+  localStorage.removeItem("tastousa_menu");
+  localStorage.removeItem("tastousa_settings");
+}
+let adminToken = sessionStorage.getItem("tastousa_admin_token") || "";
+async function sb(path, {method="GET", body=null, auth=false}={}){
+  const res = await fetch(SUPABASE_URL + path, {
+    method,
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + (auth && adminToken ? adminToken : SUPABASE_ANON_KEY),
+      "Content-Type": "application/json",
+      "Prefer": method==="GET" ? "" : "return=representation"
+    },
+    body: body ? JSON.stringify(body) : null
+  });
+  if(!res.ok) throw new Error("Supabase " + res.status + ": " + (await res.text()).slice(0,200));
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+const bySort = (a,b)=>(a.sort_order||0)-(b.sort_order||0);
+async function fetchMenu(admin=false){
+  if(IS_DEMO){ const m=lsGet(LS.menu,SEED_MENU).sort(bySort); return admin ? m : m.filter(i=>i.is_active); }
+  const q = admin ? "menu_items?select=*&order=sort_order.asc" : "menu_items?select=*&is_active=eq.true&order=sort_order.asc";
+  return sb("/rest/v1/" + q, {auth:admin});
+}
+async function fetchSettings(){
+  if(IS_DEMO) return lsGet(LS.settings, SEED_SETTINGS);
+  const rows = await sb("/rest/v1/settings?select=*&id=eq.1");
+  return rows && rows[0] ? rows[0] : structuredClone(SEED_SETTINGS);
+}
+async function insertOrder(order){
+  if(IS_DEMO){ const all=lsGet(LS.orders,[]); all.unshift(order); lsSet(LS.orders,all); return; }
+  const res = await fetch(SUPABASE_URL + "/rest/v1/orders", {
+    method:"POST",
+    headers:{ "apikey":SUPABASE_ANON_KEY, "Authorization":"Bearer "+SUPABASE_ANON_KEY, "Content-Type":"application/json", "Prefer":"return=minimal" },
+    body: JSON.stringify(order)
+  });
+  if(!res.ok) throw new Error("تعذر إرسال الطلب (" + res.status + ")");
+}
+async function fetchOrders(){
+  if(IS_DEMO) return lsGet(LS.orders,[]);
+  return sb("/rest/v1/orders?select=*&order=created_at.desc", {auth:true});
+}
+async function updateOrderStatus(id, status){
+  if(IS_DEMO){ const all=lsGet(LS.orders,[]); const o=all.find(x=>x.id===id); if(o) o.status=status; lsSet(LS.orders,all); return; }
+  await sb("/rest/v1/orders?id=eq."+encodeURIComponent(id), {method:"PATCH", body:{status}, auth:true});
+}
+async function saveMenuItem(item){
+  if(IS_DEMO){
+    const all=lsGet(LS.menu,SEED_MENU);
+    const i=all.findIndex(x=>x.id===item.id);
+    if(i>=0) all[i]=item; else all.push(item);
+    lsSet(LS.menu,all); return;
+  }
+  if(item.id && !String(item.id).startsWith("new-")){
+    const {id, ...rest}=item;
+    await sb("/rest/v1/menu_items?id=eq."+encodeURIComponent(id), {method:"PATCH", body:rest, auth:true});
+  } else {
+    const {id, ...rest}=item;
+    await sb("/rest/v1/menu_items", {method:"POST", body:rest, auth:true});
+  }
+}
+async function deleteMenuItem(id){
+  if(IS_DEMO){ lsSet(LS.menu, lsGet(LS.menu,SEED_MENU).filter(x=>x.id!==id)); return; }
+  await sb("/rest/v1/menu_items?id=eq."+encodeURIComponent(id), {method:"DELETE", auth:true});
+}
+async function saveSettings(s){
+  if(IS_DEMO){ lsSet(LS.settings,s); return; }
+  await sb("/rest/v1/settings?id=eq.1", {method:"PATCH", body:s, auth:true});
+}
+
+/* ===== واجهة الزبون والطلب ===== */
+let MENU = [], SETTINGS = structuredClone(SEED_SETTINGS);
+const cart = new Map();
+const CATEGORY_EMOJI = {
+  "طاسات الفراخ الفريش":"🍳", "طاسات الفراخ المقرمشة":"🍳", "طاسات اللحوم":"🥩",
+  "سندوتشات الفرايد تشيكن الفريش":"🍔", "سندوتشات الفرايد تشيكن المقرمشة":"🍔",
+  "البرجر":"🍔", "سندوتشات الفرنساوي":"🥖", "الباستا":"🍝", "الوافل":"🧇",
+  "أطباق البطاطس":"🍟", "الإضافات":"➕", "المشروبات":"🥤"
+};
+const CATEGORY_NOTES = { "سندوتشات الفرايد تشيكن المقرمشة":"يقدم مع السندوتش بطاطس فارم." };
+const itemEmoji = i => CATEGORY_EMOJI[i.category] || "🧀";
+const menuFilter = { q:"", cat:"الكل" };
+const categoriesOf = items => [...new Set(items.map(i=>i.category||"أصناف أخرى"))];
+function filteredMenu(){
+  const q = menuFilter.q.trim();
+  return MENU.filter(i =>
+    (menuFilter.cat==="الكل" || (i.category||"أصناف أخرى")===menuFilter.cat) &&
+    (!q || (i.name+" "+(i.description||"")+" "+(i.category||"")+" "+(i.size||"")).includes(q)));
+}
+function groupVariants(items){
+  const cats = [];
+  for(const i of items){
+    const cat = i.category || "أصناف أخرى";
+    let c = cats.find(x=>x.cat===cat);
+    if(!c){ c={cat, groups:[]}; cats.push(c); }
+    let g = c.groups.find(x=>x.name===i.name && (x.description||"")===(i.description||""));
+    if(!g){ g={name:i.name, description:i.description||"", variants:[]}; c.groups.push(g); }
+    g.variants.push(i);
+  }
+  return cats;
+}
+function renderChips(){
+  const cats = ["الكل", ...categoriesOf(MENU)];
+  if(!cats.includes(menuFilter.cat)) menuFilter.cat = "الكل";
+  const html = cats.map(c=>`<button type="button" data-chip="${esc(c)}" class="${menuFilter.cat===c?"on":""}">${esc(c)}</button>`).join("");
+  for(const sel of ["#menuChips","#drawerChips"]){
+    const el=$(sel), keep=el.scrollLeft;
+    el.innerHTML=html; el.scrollLeft=keep;
+  }
+}
+
+function renderPublic(){
+  renderChips();
+  const items = filteredMenu();
+  const grouped = groupVariants(items);
+  $("#publicMenu").innerHTML = grouped.length ? grouped.map(({cat,groups})=>`
+    <div class="cat-block">
+      <h3 class="cat-title">${esc(cat)}</h3>
+      ${CATEGORY_NOTES[cat]?`<p class="cat-note">${esc(CATEGORY_NOTES[cat])}</p>`:""}
+      <div class="menu-grid">
+      ${groups.map(g=>`
+        <article class="menu-card">
+          <h3>${esc(g.name)}</h3>
+          <p>${esc(g.description)}</p>
+          <div class="size-btns">
+            ${g.variants.map(v=>`<button class="btn small" data-add="${esc(v.id)}">${v.size?esc(v.size)+" — ":"ضيف للطلب — "}${fmtPrice(v.price)} +</button>`).join("")}
+          </div>
+        </article>`).join("")}
+      </div>
+    </div>`).join("")
+    : `<div class="empty">مفيش صنف مطابق لبحثك… جرّب كلمة تانية</div>`;
+
+  $("#orderMenu").innerHTML = grouped.length ? grouped.map(({cat,groups})=>`
+    <h4 class="cat-head-drawer">${esc(cat)}</h4>
+    ${CATEGORY_NOTES[cat]?`<p class="cat-note">${esc(CATEGORY_NOTES[cat])}</p>`:""}
+    ${groups.flatMap(g=>g.variants).map(i=>`
+    <div class="order-item">
+      <div class="info"><h4>${esc(i.name)} ${i.size?`<span class="size-badge">${esc(i.size)}</span>`:""}</h4>
+      <p>${esc(i.description||"")}</p><div class="price">${fmtPrice(i.price)}</div></div>
+      <div class="qty">
+        <button type="button" data-dec="${esc(i.id)}" aria-label="تقليل">−</button>
+        <b id="qty-${esc(i.id)}">${cart.get(i.id)||0}</b>
+        <button type="button" data-inc="${esc(i.id)}" aria-label="زيادة">+</button>
+      </div>
+    </div>`).join("")}`).join("")
+    : `<div class="empty">مفيش صنف مطابق لبحثك…</div>`;
+  renderCartSummary();
+  renderContact();
+}
+function cartLines(){
+  return MENU.filter(i=>(cart.get(i.id)||0)>0).map(i=>({id:i.id,category:i.category||"",name:i.name,size:i.size||"",price:i.price,qty:cart.get(i.id)}));
+}
+function cartTotals(){
+  const lines=cartLines();
+  const allPriced = lines.length>0 && lines.every(l=>l.price!==null && l.price!==undefined && l.price!=="");
+  const subtotal = allPriced ? lines.reduce((s,l)=>s+Number(l.price)*l.qty,0) : null;
+  const delivery = (SETTINGS.delivery_fee===null||SETTINGS.delivery_fee===undefined||SETTINGS.delivery_fee==="") ? null : Number(SETTINGS.delivery_fee);
+  const total = (subtotal!==null && delivery!==null) ? subtotal+delivery : subtotal;
+  return {lines, subtotal, delivery, total};
+}
+function renderCartSummary(){
+  const {lines, subtotal, delivery, total} = cartTotals();
+  $("#cartSummary").innerHTML = lines.length ? `
+    ${lines.map(l=>`<div class="row"><span>${esc(l.category?l.category+" — ":"")}${esc(l.name)}${l.size?" ("+esc(l.size)+")":""} × ${l.qty}</span><span>${l.price==null?"السعر غير محدد":fmtPrice(Number(l.price)*l.qty)}</span></div>`).join("")}
+    <div class="row"><span>رسوم التوصيل</span><span>${delivery===null?"تتأكد عند تأكيد الطلب":fmtPrice(delivery)}</span></div>
+    <div class="row total"><span>الإجمالي</span><span>${total===null?"الإجمالي غير مكتمل":fmtPrice(total)}</span></div>`
+    : `<div class="empty" style="padding:10px">سلتك فاضية… اختار حاجة تشدك</div>`;
+}
+function renderContact(){
+  const s=SETTINGS, parts=[];
+  const phones = String(s.phone||"").split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
+  if(phones.length) parts.push(`للطلب والاستفسار<div class="phones">${phones.map(ph=>`<a href="tel:${esc(ph)}" dir="ltr">${esc(ph)}</a>`).join("")}</div>`);
+  const whats = String(s.whatsapp||"").split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
+  if(whats.length) parts.push(`واتساب<div class="phones">${whats.map(w=>`<a href="https://wa.me/20${esc(w.replace(/\D/g,"").replace(/^0/,""))}" target="_blank" rel="noopener" dir="ltr">${esc(w)}</a>`).join("")}</div>`);
+  if(s.address) parts.push(`العنوان: ${esc(s.address)}`);
+  if(s.hours) parts.push(`المواعيد: ${esc(s.hours)}`);
+  $("#contactBox").innerHTML = parts.length ? parts.join("<br>") : "بيانات التواصل هتظهر هنا قريبًا.";
+}
+function setQty(id, qty){
+  if(qty<=0) cart.delete(id); else cart.set(id, qty);
+  const el=document.getElementById("qty-"+id); if(el) el.textContent=qty>0?qty:0;
+  renderCartSummary();
+}
+for(const sel of ["#menuSearch","#drawerSearch"]){
+  $(sel).addEventListener("input", e=>{
+    menuFilter.q = e.target.value;
+    for(const other of ["#menuSearch","#drawerSearch"]) if(other!==sel) $(other).value = menuFilter.q;
+    renderPublic();
+  });
+}
+document.addEventListener("click", e=>{
+  const chip=e.target.closest("[data-chip]");
+  if(chip){ menuFilter.cat = chip.dataset.chip; renderPublic(); return; }
+  const inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]"), add=e.target.closest("[data-add]");
+  if(inc) setQty(inc.dataset.inc,(cart.get(inc.dataset.inc)||0)+1);
+  if(dec) setQty(dec.dataset.dec,(cart.get(dec.dataset.dec)||0)-1);
+  if(add){ setQty(add.dataset.add,(cart.get(add.dataset.add)||0)+1); openDrawer(); }
+  if(e.target.closest("[data-open-order]")) openDrawer();
+});
+function openDrawer(){
+  $("#orderDrawer").classList.add("open"); $("#overlay").classList.add("open");
+  $("#orderDrawer").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+  $("#orderDrawer").classList.remove("open"); $("#overlay").classList.remove("open");
+  $("#orderDrawer").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+$("#closeDrawer").addEventListener("click", closeDrawer);
+$("#overlay").addEventListener("click", closeDrawer);
+
+$("#checkoutForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name=$("#custName").value.trim(), phone=$("#custPhone").value.trim(),
+        address=$("#custAddress").value.trim(), notes=$("#custNotes").value.trim();
+  const {lines,total}=cartTotals();
+  let ok=true;
+  const mark=(id,bad)=>{ $(id).classList.toggle("invalid",bad); if(bad) ok=false; };
+  mark("#fName", !name);
+  mark("#fPhone", !/^01[0-9]{9}$/.test(phone));
+  mark("#fAddress", !address);
+  if(!lines.length){ toast("اختار صنف واحد على الأقل من المنيو"); return; }
+  if(!ok){ toast("راجع البيانات المظللة بالأحمر"); return; }
+  const btn=$("#submitOrder"); btn.disabled=true; btn.textContent="جاري إرسال الطلب…";
+  const order={
+    id:uid(),
+    order_number:"T-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),
+    customer_name:name, phone, address, notes,
+    items:lines, total, status:"new",
+    created_at:new Date().toISOString()
+  };
+  try{
+    await insertOrder(order);
+    cart.clear(); renderPublic();
+    $("#orderStep").style.display="none";
+    const s=$("#successStep"); s.style.display="block";
+    s.innerHTML=`<div class="success">
+      <div class="big">${IS_DEMO?"🧪":"🎉"}</div>
+      <h4>${IS_DEMO?"ده طلب تجريبي":"طلبك وصل يا بطل!"}</h4>
+      <p>${IS_DEMO
+        ? "الموقع لسه في الوضع التجريبي، فالطلب ده اتحفظ على الجهاز ده بس للتجربة وماوصلش للمطعم فعليًا. أول ما قاعدة البيانات تتربط، الطلبات هتوصل لقسم الطلبات عند الأدمين."
+        : "طلبك ظهر عندنا في قسم الطلبات وهنبدأ نجهزه. خلي موبايلك جنبك."}</p>
+      <div class="order-no">${esc(order.order_number)}</div>
+      <p>رقم طلبك — احتفظ بيه.</p>
+      <button class="btn" id="successClose" style="margin-top:18px">تمام، شكرًا</button>
+    </div>`;
+    $("#successClose").addEventListener("click", ()=>{
+      closeDrawer();
+      setTimeout(()=>{ $("#successStep").style.display="none"; $("#orderStep").style.display="block"; e.target.reset(); },400);
+    });
+  }catch(err){
+    toast("حصلت مشكلة في إرسال الطلب، جرّب تاني.");
+    console.error(err);
+  }finally{ btn.disabled=false; btn.textContent="تأكيد الطلب"; }
+});
+
+/* ===== لوحة الأدمين ===== */
+let ORDERS=[], orderFilter="all";
+const isAdminLoggedIn = () => IS_DEMO ? sessionStorage.getItem("tastousa_demo_admin")==="1" : !!adminToken;
+
+function demoNoteHtml(){
+  return IS_DEMO ? `<div class="demo-note">⚠️ <b>وضع تجريبي محلي:</b> مفاتيح Supabase لسه مش مربوطة في <b dir="ltr">config.js</b>، فالمنيو والطلبات والإعدادات بتتحفظ على المتصفح ده بس. طلبات الزبائن الحقيقية محتاجة ربط قاعدة البيانات الأول — الخطوات في ملف <b dir="ltr">README-AR.md</b>.</div>` : "";
+}
+function showAdmin(){
+  document.body.classList.add("admin-mode");
+  $("#loginDemoNote").innerHTML = demoNoteHtml();
+  $("#adminDemoNote").innerHTML = demoNoteHtml();
+  $("#emailField").style.display = IS_DEMO ? "none" : "block";
+  const logged=isAdminLoggedIn();
+  $("#adminLogin").style.display = logged ? "none" : "block";
+  $("#adminPanel").style.display = logged ? "block" : "none";
+  if(logged) loadAdmin();
+  scrollTo(0,0);
+}
+function showSite(){ document.body.classList.remove("admin-mode"); }
+function route(){ location.hash==="#admin" ? showAdmin() : showSite(); }
+addEventListener("hashchange", route);
+$("#backToSite").addEventListener("click", e=>{ e.preventDefault(); location.hash=""; });
+$("#viewSite").addEventListener("click", e=>{ e.preventDefault(); location.hash=""; });
+
+$("#loginForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const pass=$("#adminPass").value;
+  try{
+    if(IS_DEMO){
+      if(pass!==DEMO_ADMIN_PASSWORD) throw new Error("كلمة السر التجريبية غلط.");
+      sessionStorage.setItem("tastousa_demo_admin","1");
+    }else{
+      const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{
+        method:"POST",
+        headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"},
+        body:JSON.stringify({email:$("#adminEmail").value.trim(),password:pass})
+      });
+      if(!res.ok) throw new Error("بيانات الدخول غلط.");
+      const data=await res.json();
+      adminToken=data.access_token;
+      sessionStorage.setItem("tastousa_admin_token",adminToken);
+    }
+    toast("أهلًا بيك في لوحة التحكم 👋");
+    showAdmin();
+  }catch(err){ toast(err.message||"تعذر تسجيل الدخول"); }
+});
+$("#logoutBtn").addEventListener("click", ()=>{
+  sessionStorage.removeItem("tastousa_demo_admin");
+  sessionStorage.removeItem("tastousa_admin_token");
+  adminToken=""; showAdmin();
+});
+$("#refreshAdmin").addEventListener("click", ()=>{ loadAdmin(); toast("اتحدثت البيانات ↻"); });
+$$(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $$("[data-panel]").forEach(p=>p.style.display = p.dataset.panel===b.dataset.tab ? "block":"none");
+}));
+$("#orderFilters").addEventListener("click", e=>{
+  const b=e.target.closest("[data-filter]"); if(!b) return;
+  orderFilter=b.dataset.filter;
+  $$("#orderFilters button").forEach(x=>x.classList.toggle("on",x===b));
+  renderOrders();
+});
+
+async function loadAdmin(){
+  try{
+    const [orders, menu, settings] = await Promise.all([fetchOrders(), fetchMenu(true), fetchSettings()]);
+    ORDERS=orders; SETTINGS=settings;
+    renderOrders(); renderAdminMenu(menu); fillSettings();
+  }catch(err){ toast("تعذر تحميل بيانات الأدمين"); console.error(err); }
+}
+function renderOrders(){
+  const list = ORDERS.filter(o=>orderFilter==="all"||o.status===orderFilter);
+  const newCount = ORDERS.filter(o=>o.status==="new").length;
+  $("#newCount").textContent = newCount ? `(${newCount} جديد)` : "";
+  $("#ordersList").innerHTML = list.length ? list.map(o=>`
+    <article class="order-card">
+      <div class="top">
+        <b dir="ltr">${esc(o.order_number)}</b>
+        <span class="badge ${esc(o.status)}">${esc(STATUS_LABELS[o.status]||o.status)}</span>
+        <span class="muted">${new Date(o.created_at).toLocaleString("ar-EG")}</span>
+      </div>
+      <div>👤 <b>${esc(o.customer_name)}</b> — 📞 <a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a></div>
+      <div>📍 ${esc(o.address)}</div>
+      ${o.notes?`<div>📝 ${esc(o.notes)}</div>`:""}
+      <ul>${(o.items||[]).map(i=>`<li>${esc(i.category?i.category+" — ":"")}${esc(i.name)}${i.size?" ("+esc(i.size)+")":""} × ${i.qty} — ${i.price==null?"السعر غير محدد":fmtPrice(Number(i.price)*i.qty)}</li>`).join("")}</ul>
+      <div class="top">
+        <b>الإجمالي: ${o.total==null?"الإجمالي غير مكتمل":fmtPrice(o.total)}</b>
+        <label>الحالة:
+          <select data-status-for="${esc(o.id)}">
+            ${Object.entries(STATUS_LABELS).map(([v,l])=>`<option value="${v}" ${o.status===v?"selected":""}>${l}</option>`).join("")}
+          </select>
+        </label>
+      </div>
+    </article>`).join("")
+    : `<div class="empty">مفيش طلبات هنا لسه</div>`;
+  $$("[data-status-for]").forEach(sel=>sel.addEventListener("change", async ()=>{
+    try{
+      await updateOrderStatus(sel.dataset.statusFor, sel.value);
+      const o=ORDERS.find(x=>x.id===sel.dataset.statusFor); if(o) o.status=sel.value;
+      renderOrders(); toast("اتحدثت حالة الطلب ✅");
+    }catch(err){ toast("تعذر تحديث الحالة"); console.error(err); }
+  }));
+}
+function renderAdminMenu(menu){
+  $("#categoryList").innerHTML = categoriesOf(menu).map(c=>`<option value="${esc(c)}">`).join("");
+  const grouped = groupVariants(menu);
+  $("#adminMenuList").innerHTML = grouped.length ? grouped.map(({cat,groups})=>`
+    <h4 class="admin-cat">${esc(cat)}</h4>
+    ${groups.flatMap(g=>g.variants).map(i=>`
+    <div class="admin-item">
+      <div class="info"><b>${esc(i.name)} ${i.size?`<span class="size-badge">${esc(i.size)}</span>`:""}</b>
+        <div class="muted">${esc(i.description||"")}</div>
+        <div>${fmtPrice(i.price)} ${i.is_active?"":"· <span class='badge'>مخفي</span>"}</div></div>
+      <button class="btn ghost small" data-edit="${esc(i.id)}">تعديل</button>
+      <button class="btn danger small" data-del="${esc(i.id)}">حذف</button>
+    </div>`).join("")}`).join("")
+    : `<div class="empty">المنيو فاضي، ضيف أول صنف من فوق.</div>`;
+  $$("[data-edit]").forEach(b=>b.addEventListener("click",()=>{
+    const i=menu.find(x=>x.id===b.dataset.edit); if(!i) return;
+    $("#itemId").value=i.id; $("#itemName").value=i.name;
+    $("#itemCategory").value=i.category||""; $("#itemSize").value=i.size||"";
+    $("#itemPrice").value=i.price??""; $("#itemDesc").value=i.description||"";
+    $("#itemSort").value=i.sort_order||0; $("#itemActive").checked=!!i.is_active;
+    $("#saveItemBtn").textContent="حفظ التعديل";
+    $("#cancelEditBtn").style.display="inline-block";
+    $("#itemName").focus(); scrollTo({top:0,behavior:"smooth"});
+  }));
+  $$("[data-del]").forEach(b=>b.addEventListener("click", async ()=>{
+    if(!confirm("متأكد إنك عايز تحذف الصنف ده؟")) return;
+    try{ await deleteMenuItem(b.dataset.del); toast("اتحذف الصنف"); await refreshAll(); }
+    catch(err){ toast("تعذر الحذف"); console.error(err); }
+  }));
+}
+function resetMenuForm(){
+  $("#menuForm").reset(); $("#itemId").value=""; $("#itemSort").value=0; $("#itemActive").checked=true;
+  $("#saveItemBtn").textContent="حفظ الصنف"; $("#cancelEditBtn").style.display="none";
+}
+$("#cancelEditBtn").addEventListener("click", resetMenuForm);
+$("#menuForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const priceRaw=$("#itemPrice").value.trim();
+  const item={
+    id: $("#itemId").value || ("new-"+uid()),
+    category: $("#itemCategory").value.trim() || "أصناف أخرى",
+    name: $("#itemName").value.trim(),
+    size: $("#itemSize").value.trim().toUpperCase(),
+    description: $("#itemDesc").value.trim(),
+    price: priceRaw==="" ? null : Number(priceRaw),
+    sort_order: Number($("#itemSort").value||0),
+    is_active: $("#itemActive").checked
+  };
+  if(!item.name){ toast("اكتب اسم الصنف"); return; }
+  try{ await saveMenuItem(item); resetMenuForm(); toast("اتحفظ الصنف ✅"); await refreshAll(); }
+  catch(err){ toast("تعذر حفظ الصنف"); console.error(err); }
+});
+function fillSettings(){
+  $("#setPhone").value=SETTINGS.phone||""; $("#setWhatsapp").value=SETTINGS.whatsapp||"";
+  $("#setAddress").value=SETTINGS.address||""; $("#setHours").value=SETTINGS.hours||"";
+  $("#setDelivery").value=SETTINGS.delivery_fee??"";
+}
+$("#settingsForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const d=$("#setDelivery").value.trim();
+  const s={
+    phone:$("#setPhone").value.trim(), whatsapp:$("#setWhatsapp").value.trim(),
+    address:$("#setAddress").value.trim(), hours:$("#setHours").value.trim(),
+    delivery_fee: d==="" ? null : Number(d)
+  };
+  try{ await saveSettings(s); SETTINGS={...SETTINGS,...s}; renderPublic(); toast("اتحفظت الإعدادات ✅"); }
+  catch(err){ toast("تعذر حفظ الإعدادات"); console.error(err); }
+});
+
+/* ===== بدء التشغيل ===== */
+async function refreshAll(){
+  MENU = await fetchMenu(false);
+  SETTINGS = await fetchSettings();
+  renderPublic();
+  if(document.body.classList.contains("admin-mode") && isAdminLoggedIn()) loadAdmin();
+}
+(async function init(){
+  try{ await refreshAll(); }
+  catch(err){
+    console.error(err);
+    MENU=structuredClone(SEED_MENU); renderPublic();
+    toast("تعذر الاتصال بقاعدة البيانات، بنعرض المنيو الأساسي.");
+  }
+  route();
+})();
+</script>
+</body>
+</html>
