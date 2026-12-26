@@ -207,7 +207,7 @@ body.admin-mode #siteView,body.admin-mode .floating-order{display:none}
     <img class="logo-img for-dark" src="assets/logo.png" alt="طسطوسة — تشيز لافرز أونلي!"><img class="logo-img for-light" src="assets/logo-dark.png" alt="طسطوسة — تشيز لافرز أونلي!">
     <div class="header-actions">
       <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الغامق والفاتح">☀️</button>
-      <button class="btn small" data-open-order>اطلب دلوقتي</button>
+      <a class="btn small" href="menu.html" style="text-decoration:none">المنيو</a>
     </div>
   </div>
 </header>
@@ -226,21 +226,17 @@ body.admin-mode #siteView,body.admin-mode .floating-order{display:none}
         <span class="tagline">تشيز لافرز أونلي!</span>
         <div class="hero-headline">الجبنة بتسيح <em>على النار</em></div>
         <p class="hero-sub">طاسات فراخ ومشروم وسندوتشات فرايد، بتتعمل قدامك من 2 ظهرًا لـ 4 فجرًا</p>
-        <button class="btn red" id="storyCta" data-open-order>اطلب دلوقتي</button>
-        <div class="scroll-hint">شوف المنيو ↓</div>
+        <a class="btn red" id="storyCta" href="menu.html" style="text-decoration:none">شوف المنيو واطلب</a>
+        <div class="scroll-hint">انزل لتحت ↓</div>
       </div>
     </div>
   </div>
 
-  <section class="block" id="menuSection">
-    <div class="wrap">
-      <h2 class="title">المنيو</h2>
-      <p class="lead">كل صنف، كل حجم، كل سعر. اختار واطلب في ثواني.</p>
-      <div class="menu-controls">
-        <input class="menu-search" id="menuSearch" type="search" placeholder="دوّر على صنف… طاسة، زنجر، باستا">
-        <div class="chips" id="menuChips"></div>
-      </div>
-      <div id="publicMenu"><div class="empty">جاري تحميل المنيو…</div></div>
+  <section class="block" id="menuTeaser">
+    <div class="wrap" style="text-align:center">
+      <h2 class="title">المنيو في صفحة لوحده</h2>
+      <p class="lead">طاسات، سندوتشات فرايد، برجر، باستا، وافل وحلويات. كل صنف بأسعاره وأحجامه هناك.</p>
+      <a class="btn red" href="menu.html" style="text-decoration:none;font-size:1.15rem;padding:17px 52px">شوف المنيو واطلب</a>
     </div>
   </section>
 
@@ -274,7 +270,7 @@ body.admin-mode #siteView,body.admin-mode .floating-order{display:none}
   </footer>
 </main>
 
-<div class="floating-order"><button class="btn red" data-open-order>اطلب دلوقتي</button></div>
+<div class="floating-order"><a class="btn red" href="menu.html" style="text-decoration:none;text-align:center">شوف المنيو واطلب</a></div>
 
 <!-- درج الطلب -->
 <div class="overlay" id="overlay"></div>
@@ -630,7 +626,7 @@ function renderChips(){
   const cats = ["الكل", ...categoriesOf(MENU)];
   if(!cats.includes(menuFilter.cat)) menuFilter.cat = "الكل";
   const html = cats.map(c=>`<button type="button" data-chip="${esc(c)}" class="${menuFilter.cat===c?"on":""}">${esc(c)}</button>`).join("");
-  for(const sel of ["#menuChips","#drawerChips"]){
+  for(const sel of ["#menuChips","#drawerChips"]){ if(!$(sel)) continue;
     const el=$(sel), keep=el.scrollLeft;
     el.innerHTML=html; el.scrollLeft=keep;
   }
@@ -640,7 +636,7 @@ function renderPublic(){
   renderChips();
   const items = filteredMenu();
   const grouped = groupVariants(items);
-  $("#publicMenu").innerHTML = grouped.length ? grouped.map(({cat,groups})=>`
+  if($("#publicMenu")) $("#publicMenu").innerHTML = grouped.length ? grouped.map(({cat,groups})=>`
     <div class="cat-block">
       <h3 class="cat-title">${esc(cat)}</h3>
       ${CATEGORY_NOTES[cat]?`<p class="cat-note">${esc(CATEGORY_NOTES[cat])}</p>`:""}
@@ -708,10 +704,10 @@ function setQty(id, qty){
   const el=document.getElementById("qty-"+id); if(el) el.textContent=qty>0?qty:0;
   renderCartSummary();
 }
-for(const sel of ["#menuSearch","#drawerSearch"]){
+for(const sel of ["#menuSearch","#drawerSearch"]){ if(!$(sel)) continue;
   $(sel).addEventListener("input", e=>{
     menuFilter.q = e.target.value;
-    for(const other of ["#menuSearch","#drawerSearch"]) if(other!==sel) $(other).value = menuFilter.q;
+    for(const other of ["#menuSearch","#drawerSearch"]) if(other!==sel && $(other)) $(other).value = menuFilter.q;
     renderPublic();
   });
 }
